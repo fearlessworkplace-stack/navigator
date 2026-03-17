@@ -21,10 +21,9 @@ const originalFetch = window.fetch;
 window.fetch = async (input, init = {}) => {
   const token = localStorage.getItem("fearless_token");
   if (token) {
-    init.headers = {
-      ...init.headers,
-      Authorization: `Bearer ${token}`,
-    };
+    const headers = new Headers(init.headers);
+    headers.set("Authorization", `Bearer ${token}`);
+    init = { ...init, headers };
   }
   return originalFetch(input, init);
 };
