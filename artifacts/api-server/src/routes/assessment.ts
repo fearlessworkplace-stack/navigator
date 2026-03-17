@@ -43,16 +43,22 @@ router.post("/submit", async (req, res) => {
       .slice(0, 3)
       .map(([id]) => parseInt(id));
 
+    const sortedAll = Object.entries(patternScores)
+      .sort(([, a], [, b]) => b - a)
+      .slice(0, 5)
+      .map(([id]) => parseInt(id));
+
     const allPatterns = await db.select({
       id: patternsTable.id,
       name: patternsTable.name,
       slug: patternsTable.slug,
       bucket: patternsTable.bucket,
+      whatItIs: patternsTable.whatItIs,
     }).from(patternsTable);
 
-    const topPatterns = sortedPatternIds
+    const topPatterns = sortedAll
       .map(id => allPatterns.find(p => p.id === id))
-      .filter(Boolean) as Array<{ id: number; name: string; slug: string; bucket: string }>;
+      .filter(Boolean) as Array<{ id: number; name: string; slug: string; bucket: string; whatItIs: string }>;
 
     const scores = Object.entries(patternScores).map(([id, score]) => {
       const pattern = allPatterns.find(p => p.id === parseInt(id));
