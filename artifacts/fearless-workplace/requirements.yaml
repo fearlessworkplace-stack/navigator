@@ -1,0 +1,14 @@
+packages:
+  "framer-motion": "For smooth page transitions and beautiful entry animations"
+  "clsx": "For conditional class merging"
+  "tailwind-merge": "For reliable tailwind class overriding"
+  "@hookform/resolvers": "For robust form validation"
+  "react-hook-form": "For form state management"
+  "zod": "For schema validation"
+
+images: []
+
+notes:
+  - Global fetch is intercepted to inject Authorization Bearer token from localStorage for all API calls
+  - Dark mode is enforced by default via CSS root variables
+  - Pattern details are looked up by slug via a two-step fetch (get all -> find ID -> get detail) since the API only supports lookup by ID

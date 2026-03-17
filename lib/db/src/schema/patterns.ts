@@ -1,0 +1,39 @@
+import { pgTable, serial, text, jsonb, timestamp } from "drizzle-orm/pg-core";
+import { createInsertSchema } from "drizzle-zod";
+import { z } from "zod/v4";
+
+export const patternsTable = pgTable("patterns", {
+  id: serial("id").primaryKey(),
+  name: text("name").notNull(),
+  slug: text("slug").notNull().unique(),
+  bucket: text("bucket").notNull(),
+  whatItIs: text("what_it_is").notNull(),
+  whatItLooksLike: jsonb("what_it_looks_like").notNull().$type<string[]>(),
+  whyTheyDoIt: text("why_they_do_it").notNull(),
+  primaryTacticTitle: text("primary_tactic_title").notNull(),
+  primaryTacticDescription: text("primary_tactic_description").notNull(),
+  primaryTacticScript: text("primary_tactic_script").notNull(),
+  backupTacticTitle: text("backup_tactic_title").notNull(),
+  backupTacticDescription: text("backup_tactic_description").notNull(),
+  backupTacticScript: text("backup_tactic_script").notNull(),
+  watchFor: text("watch_for").notNull(),
+  documentationTips: jsonb("documentation_tips").notNull().$type<string[]>(),
+  relatedPatternIds: jsonb("related_pattern_ids").notNull().$type<number[]>(),
+  createdAt: timestamp("created_at").notNull().defaultNow(),
+});
+
+export const insertPatternSchema = createInsertSchema(patternsTable).omit({ id: true, createdAt: true });
+export type InsertPattern = z.infer<typeof insertPatternSchema>;
+export type Pattern = typeof patternsTable.$inferSelect;
+
+export const symptomsTable = pgTable("symptoms", {
+  id: serial("id").primaryKey(),
+  label: text("label").notNull(),
+  patternIds: jsonb("pattern_ids").notNull().$type<number[]>(),
+});
+
+export const assessmentQuestionsTable = pgTable("assessment_questions", {
+  id: serial("id").primaryKey(),
+  text: text("text").notNull(),
+  patternIds: jsonb("pattern_ids").notNull().$type<number[]>(),
+});

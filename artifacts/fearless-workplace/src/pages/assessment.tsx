@@ -1,0 +1,150 @@
+import { useState } from "react";
+import { useGetAssessmentQuestions, useSubmitAssessment, type AssessmentAnswerValue } from "@workspace/api-client-react";
+import { Button } from "@/components/ui/button";
+import { motion, AnimatePresence } from "framer-motion";
+import { PatternCard } from "@/components/PatternCard";
+import { Loader2, ArrowLeft, RotateCcw } from "lucide-react";
+import { Link } from "wouter";
+
+export default function AssessmentPage() {
+  const { data: questions, isLoading: isLoadingQuestions } = useGetAssessmentQuestions();
+  const { mutate: submit, isPending: isSubmitting, data: results } = useSubmitAssessment();
+  
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [answers, setAnswers] = useState<Record<number, AssessmentAnswerValue>>({});
+
+  if (isLoadingQuestions) {
+    return <div className="flex h-[50vh] items-center justify-center"><Loader2 className="w-8 h-8 animate-spin text-muted-foreground" /></div>;
+  }
+
+  if (!questions || questions.length === 0) {
+    return <div className="text-center py-20 text-muted-foreground">No questions found.</div>;
+  }
+
+  const handleAnswer = (value: AssessmentAnswerValue) => {
+    const currentQ = questions[currentIndex];
+    const newAnswers = { ...answers, [currentQ.id]: value };
+    setAnswers(newAnswers);
+
+    if (currentIndex < questions.length - 1) {
+      setCurrentIndex(curr => curr + 1);
+    } else {
+      // Finished
+      const formattedAnswers = Object.entries(newAnswers).map(([id, val]) => ({
+        questionId: parseInt(id),
+        value: val
+      }));
+      submit({ data: { answers: formattedAnswers } });
+    }
+  };
+
+  const progress = ((currentIndex) / questions.length) * 100;
+
+  if (results) {
+    return (
+      <div className="max-w-4xl mx-auto space-y-8 py-8 animate-in fade-in duration-500">
+        <div className="text-center mb-12">
+          <h1 className="text-3xl md:text-5xl font-display font-bold mb-4 text-gradient">Your Results</h1>
+          <p className="text-muted-foreground text-lg">Based on your answers, these are the most likely patterns you're experiencing.</p>
+        </div>
+
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {results.topPatterns.map(pattern => (
+            <PatternCard key={pattern.id} pattern={pattern} />
+          ))}
+        </div>
+
+        {results.topPatterns.length === 0 && (
+          <div className="text-center py-12 p-8 border border-white/10 rounded-2xl bg-white/5">
+            <p className="text-muted-foreground">We couldn't clearly identify a specific pattern based on these answers.</p>
+          </div>
+        )}
+
+        <div className="flex justify-center pt-8 gap-4">
+          <Button variant="outline" onClick={() => { setAnswers({}); setCurrentIndex(0); }}>
+            <RotateCcw className="w-4 h-4 mr-2" /> Retake Assessment
+          </Button>
+          <Link href="/library">
+            <Button>Browse Full Library</Button>
+          </Link>
+        </div>
+      </div>
+    );
+  }
+
+  const currentQuestion = questions[currentIndex];
+
+  return (
+    <div className="max-w-2xl mx-auto py-12">
+      <Link href="/dashboard" className="inline-flex items-center text-sm text-muted-foreground hover:text-white mb-8 transition-colors">
+        <ArrowLeft className="w-4 h-4 mr-1" /> Back to Dashboard
+      </Link>
+
+      <div className="mb-12">
+        <div className="flex justify-between text-xs font-medium text-muted-foreground mb-3">
+          <span>Question {currentIndex + 1} of {questions.length}</span>
+          <span>{Math.round(progress)}% completed</span>
+        </div>
+        <div className="h-1.5 w-full bg-white/10 rounded-full overflow-hidden">
+          <motion.div 
+            className="h-full bg-primary"
+            initial={{ width: 0 }}
+            animate={{ width: `${progress}%` }}
+            transition={{ duration: 0.3 }}
+          />
+        </div>
+      </div>
+
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={currentIndex}
+          initial={{ opacity: 0, x: 20 }}
+          animate={{ opacity: 1, x: 0 }}
+          exit={{ opacity: 0, x: -20 }}
+          transition={{ duration: 0.2 }}
+          className="bg-card border border-white/10 rounded-3xl p-8 md:p-12 shadow-xl"
+        >
+          {isSubmitting ? (
+             <div className="flex flex-col items-center justify-center py-12">
+               <Loader2 className="w-10 h-10 animate-spin text-primary mb-4" />
+               <h2 className="text-xl font-display font-medium">Analyzing responses...</h2>
+             </div>
+          ) : (
+            <>
+              <h2 className="text-2xl md:text-3xl font-display font-medium leading-tight mb-10 text-center">
+                {currentQuestion.text}
+              </h2>
+              
+              <div className="grid grid-cols-1 gap-4">
+                <Button 
+                  variant="outline" 
+                  size="lg" 
+                  className="h-16 text-lg justify-start px-6 bg-white/5 border-white/10 hover:bg-white/10"
+                  onClick={() => handleAnswer("yes")}
+                >
+                  Yes, often
+                </Button>
+                <Button 
+                  variant="outline" 
+                  size="lg" 
+                  className="h-16 text-lg justify-start px-6 bg-white/5 border-white/10 hover:bg-white/10"
+                  onClick={() => handleAnswer("sometimes")}
+                >
+                  Sometimes
+                </Button>
+                <Button 
+                  variant="outline" 
+                  size="lg" 
+                  className="h-16 text-lg justify-start px-6 bg-white/5 border-white/10 hover:bg-white/10"
+                  onClick={() => handleAnswer("no")}
+                >
+                  No, rarely or never
+                </Button>
+              </div>
+            </>
+          )}
+        </motion.div>
+      </AnimatePresence>
+    </div>
+  );
+}

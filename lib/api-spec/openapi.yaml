@@ -1,22 +1,28 @@
 openapi: 3.1.0
 info:
-  # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: Fearless Workplace Pattern Library API
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: auth
+    description: Authentication
+  - name: patterns
+    description: Pattern library
+  - name: assessment
+    description: Workplace assessment
+  - name: payments
+    description: Payment processing
 paths:
   /healthz:
     get:
       operationId: healthCheck
       tags: [health]
       summary: Health check
-      description: Returns server health status
       responses:
         "200":
           description: Healthy
@@ -24,6 +30,242 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /auth/register:
+    post:
+      operationId: registerUser
+      tags: [auth]
+      summary: Register a new user after payment
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RegisterRequest"
+      responses:
+        "200":
+          description: Registered
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuthResponse"
+        "400":
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /auth/login:
+    post:
+      operationId: loginUser
+      tags: [auth]
+      summary: Login
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LoginRequest"
+      responses:
+        "200":
+          description: Logged in
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuthResponse"
+        "401":
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /auth/logout:
+    post:
+      operationId: logoutUser
+      tags: [auth]
+      summary: Logout
+      responses:
+        "200":
+          description: Logged out
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SuccessResponse"
+
+  /auth/me:
+    get:
+      operationId: getMe
+      tags: [auth]
+      summary: Get current user
+      responses:
+        "200":
+          description: Current user
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserResponse"
+        "401":
+          description: Not authenticated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /patterns:
+    get:
+      operationId: getPatterns
+      tags: [patterns]
+      summary: Get all patterns
+      parameters:
+        - name: search
+          in: query
+          schema:
+            type: string
+        - name: letter
+          in: query
+          schema:
+            type: string
+        - name: symptomId
+          in: query
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: List of patterns
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/PatternSummary"
+
+  /patterns/{id}:
+    get:
+      operationId: getPattern
+      tags: [patterns]
+      summary: Get a single pattern
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Pattern detail
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PatternDetail"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /symptoms:
+    get:
+      operationId: getSymptoms
+      tags: [patterns]
+      summary: Get all symptom navigation items
+      responses:
+        "200":
+          description: List of symptoms
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Symptom"
+
+  /assessment/questions:
+    get:
+      operationId: getAssessmentQuestions
+      tags: [assessment]
+      summary: Get assessment questions
+      responses:
+        "200":
+          description: Questions list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/AssessmentQuestion"
+
+  /assessment/submit:
+    post:
+      operationId: submitAssessment
+      tags: [assessment]
+      summary: Submit assessment answers and get top patterns
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AssessmentSubmit"
+      responses:
+        "200":
+          description: Assessment results
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AssessmentResult"
+
+  /payments/create-checkout:
+    post:
+      operationId: createCheckout
+      tags: [payments]
+      summary: Create a Stripe checkout session
+      responses:
+        "200":
+          description: Checkout URL
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CheckoutResponse"
+
+  /payments/verify:
+    post:
+      operationId: verifyPayment
+      tags: [payments]
+      summary: Verify a completed payment
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/VerifyPaymentRequest"
+      responses:
+        "200":
+          description: Payment verified
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SuccessResponse"
+        "400":
+          description: Payment not verified
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /payments/webhook:
+    post:
+      operationId: stripeWebhook
+      tags: [payments]
+      summary: Stripe webhook handler
+      responses:
+        "200":
+          description: Received
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SuccessResponse"
+
 components:
   schemas:
     HealthStatus:
@@ -34,3 +276,257 @@ components:
       required:
         - status
 
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+      required:
+        - error
+
+    SuccessResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+        message:
+          type: string
+      required:
+        - success
+
+    RegisterRequest:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+        password:
+          type: string
+        name:
+          type: string
+        sessionId:
+          type: string
+          description: Stripe session ID to verify payment
+      required:
+        - email
+        - password
+        - name
+        - sessionId
+
+    LoginRequest:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+        password:
+          type: string
+      required:
+        - email
+        - password
+
+    AuthResponse:
+      type: object
+      properties:
+        user:
+          $ref: "#/components/schemas/UserResponse"
+        token:
+          type: string
+      required:
+        - user
+        - token
+
+    UserResponse:
+      type: object
+      properties:
+        id:
+          type: integer
+        email:
+          type: string
+        name:
+          type: string
+        hasPaid:
+          type: boolean
+      required:
+        - id
+        - email
+        - name
+        - hasPaid
+
+    PatternSummary:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        slug:
+          type: string
+        bucket:
+          type: string
+      required:
+        - id
+        - name
+        - slug
+        - bucket
+
+    PatternDetail:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        slug:
+          type: string
+        bucket:
+          type: string
+        whatItIs:
+          type: string
+        whatItLooksLike:
+          type: array
+          items:
+            type: string
+        whyTheyDoIt:
+          type: string
+        primaryTacticTitle:
+          type: string
+        primaryTacticDescription:
+          type: string
+        primaryTacticScript:
+          type: string
+        backupTacticTitle:
+          type: string
+        backupTacticDescription:
+          type: string
+        backupTacticScript:
+          type: string
+        watchFor:
+          type: string
+        documentationTips:
+          type: array
+          items:
+            type: string
+        relatedPatterns:
+          type: array
+          items:
+            $ref: "#/components/schemas/PatternSummary"
+      required:
+        - id
+        - name
+        - slug
+        - bucket
+        - whatItIs
+        - whatItLooksLike
+        - whyTheyDoIt
+        - primaryTacticTitle
+        - primaryTacticDescription
+        - primaryTacticScript
+        - backupTacticTitle
+        - backupTacticDescription
+        - backupTacticScript
+        - watchFor
+        - documentationTips
+        - relatedPatterns
+
+    Symptom:
+      type: object
+      properties:
+        id:
+          type: integer
+        label:
+          type: string
+        patternIds:
+          type: array
+          items:
+            type: integer
+      required:
+        - id
+        - label
+        - patternIds
+
+    AssessmentQuestion:
+      type: object
+      properties:
+        id:
+          type: integer
+        text:
+          type: string
+        patternIds:
+          type: array
+          items:
+            type: integer
+      required:
+        - id
+        - text
+        - patternIds
+
+    AssessmentSubmit:
+      type: object
+      properties:
+        answers:
+          type: array
+          items:
+            $ref: "#/components/schemas/AssessmentAnswer"
+      required:
+        - answers
+
+    AssessmentAnswer:
+      type: object
+      properties:
+        questionId:
+          type: integer
+        value:
+          type: string
+          enum: [yes, sometimes, no]
+      required:
+        - questionId
+        - value
+
+    AssessmentResult:
+      type: object
+      properties:
+        topPatterns:
+          type: array
+          items:
+            $ref: "#/components/schemas/PatternSummary"
+        scores:
+          type: array
+          items:
+            $ref: "#/components/schemas/PatternScore"
+      required:
+        - topPatterns
+        - scores
+
+    PatternScore:
+      type: object
+      properties:
+        patternId:
+          type: integer
+        patternName:
+          type: string
+        score:
+          type: number
+      required:
+        - patternId
+        - patternName
+        - score
+
+    CheckoutResponse:
+      type: object
+      properties:
+        url:
+          type: string
+        sessionId:
+          type: string
+      required:
+        - url
+        - sessionId
+
+    VerifyPaymentRequest:
+      type: object
+      properties:
+        sessionId:
+          type: string
+      required:
+        - sessionId

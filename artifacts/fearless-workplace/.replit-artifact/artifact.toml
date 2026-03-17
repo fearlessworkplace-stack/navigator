@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Fearless Workplace Pattern Library"
+version = "1.0.0"
+id = "artifacts/fearless-workplace"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+localPort = 19680
+name = "web"
+paths = ["/"]
+
+[services.development]
+run = "pnpm --filter @workspace/fearless-workplace run dev"
+
+[services.env]
+PORT = "19680"
+BASE_PATH = "/"
+
+[services.production]
+build = ["pnpm", "--filter", "@workspace/fearless-workplace", "run", "build"]
+publicDir = "artifacts/fearless-workplace/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
