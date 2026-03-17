@@ -8,6 +8,7 @@
     "seed": "tsx ./src/seed.ts",
     "create-test-user": "tsx ./src/create-test-user.ts",
     "seed-full": "tsx ./src/seed-full.ts",
+    "update-assessment": "tsx ./src/update-assessment.ts",
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
