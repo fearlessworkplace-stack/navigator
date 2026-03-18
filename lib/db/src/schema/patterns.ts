@@ -19,6 +19,7 @@ export const patternsTable = pgTable("patterns", {
   watchFor: text("watch_for").notNull(),
   documentationTips: jsonb("documentation_tips").notNull().$type<string[]>(),
   relatedPatternIds: jsonb("related_pattern_ids").notNull().$type<number[]>(),
+  references: jsonb("references").notNull().default([]).$type<string[]>(),
   createdAt: timestamp("created_at").notNull().defaultNow(),
 });
 

@@ -11,6 +11,9 @@
     "update-assessment": "tsx ./src/update-assessment.ts",
     "fix-em-dashes": "tsx ./src/fix-em-dashes.ts",
     "fix-punctuation": "tsx ./src/fix-punctuation.ts",
+    "update-from-csv": "tsx ./src/update-from-csv.ts",
+    "fix-renamed-patterns": "tsx ./src/fix-renamed-patterns.ts",
+    "fix-last-pattern": "tsx ./src/fix-last-pattern.ts",
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
