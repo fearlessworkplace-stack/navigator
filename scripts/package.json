@@ -14,6 +14,7 @@
     "update-from-csv": "tsx ./src/update-from-csv.ts",
     "fix-renamed-patterns": "tsx ./src/fix-renamed-patterns.ts",
     "fix-last-pattern": "tsx ./src/fix-last-pattern.ts",
+    "rewrite-plain-language": "tsx ./src/rewrite-plain-language.ts",
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
