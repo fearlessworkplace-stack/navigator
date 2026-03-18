@@ -5,32 +5,32 @@
   --font-sans: 'Inter', sans-serif;
   --font-display: 'Outfit', sans-serif;
 
-  --color-background: hsl(194 70% 38%);
+  --color-background: hsl(195 47% 35%);
   --color-foreground: hsl(0 0% 98%);
   
-  --color-card: hsl(194 65% 43%);
+  --color-card: hsl(195 47% 40%);
   --color-card-foreground: hsl(0 0% 98%);
   
-  --color-popover: hsl(194 65% 43%);
+  --color-popover: hsl(195 47% 40%);
   --color-popover-foreground: hsl(0 0% 98%);
   
   --color-primary: hsl(38 90% 58%);
   --color-primary-foreground: hsl(30 40% 10%);
   
-  --color-secondary: hsl(194 55% 46%);
+  --color-secondary: hsl(195 40% 44%);
   --color-secondary-foreground: hsl(0 0% 98%);
   
-  --color-muted: hsl(194 50% 46%);
-  --color-muted-foreground: hsl(194 30% 88%);
+  --color-muted: hsl(195 40% 44%);
+  --color-muted-foreground: hsl(195 25% 85%);
   
-  --color-accent: hsl(194 60% 50%);
+  --color-accent: hsl(195 45% 47%);
   --color-accent-foreground: hsl(0 0% 98%);
   
   --color-destructive: hsl(0 62.8% 40%);
   --color-destructive-foreground: hsl(0 0% 98%);
   
-  --color-border: hsl(194 50% 50%);
-  --color-input: hsl(194 50% 50%);
+  --color-border: hsl(195 38% 46%);
+  --color-input: hsl(195 38% 46%);
   --color-ring: hsl(38 90% 58%);
 
   --radius-lg: 0.75rem;
@@ -49,7 +49,7 @@
   
   body {
     @apply text-foreground font-sans antialiased selection:bg-primary/20 selection:text-primary min-h-screen flex flex-col;
-    background-color: hsl(194, 70%, 38%);
+    background-color: hsl(195, 47%, 35%);
   }
 
   h1, h2, h3, h4, h5, h6 {
