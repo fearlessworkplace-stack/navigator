@@ -6,7 +6,7 @@ const router = Router();
 
 router.get("/", async (req, res) => {
   try {
-    const { search, letter } = req.query as { search?: string; letter?: string; symptomId?: string };
+    const { search, letter, symptomId } = req.query as { search?: string; letter?: string; symptomId?: string };
 
     let patterns = await db.select({
       id: patternsTable.id,
@@ -14,6 +14,17 @@ router.get("/", async (req, res) => {
       slug: patternsTable.slug,
       bucket: patternsTable.bucket,
     }).from(patternsTable);
+
+    if (symptomId) {
+      const sid = parseInt(symptomId);
+      if (!isNaN(sid)) {
+        const [symptom] = await db.select().from(symptomsTable).where(eq(symptomsTable.id, sid)).limit(1);
+        if (symptom && symptom.patternIds?.length > 0) {
+          const allowed = new Set(symptom.patternIds as number[]);
+          patterns = patterns.filter(p => allowed.has(p.id));
+        }
+      }
+    }
 
     if (search) {
       const lower = search.toLowerCase();
