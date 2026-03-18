@@ -10,6 +10,7 @@ import NotFound from "@/pages/not-found";
 import LandingPage from "./pages/landing";
 import LoginPage from "./pages/login";
 import PaymentSuccessPage from "./pages/payment-success";
+import RegisterPage from "./pages/register";
 import DashboardPage from "./pages/dashboard";
 import AssessmentPage from "./pages/assessment";
 import LibraryPage from "./pages/library";
@@ -58,6 +59,7 @@ function Router() {
       <Switch>
         <Route path="/" component={LandingPage} />
         <Route path="/login" component={LoginPage} />
+        <Route path="/register" component={RegisterPage} />
         <Route path="/payment-success" component={PaymentSuccessPage} />
         
         <Route path="/dashboard">

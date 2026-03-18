@@ -1,25 +1,15 @@
-import { useCreateCheckout } from "@workspace/api-client-react";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { motion } from "framer-motion";
 import { useAuth } from "@/contexts/AuthContext";
-import { Redirect } from "wouter";
+import { Redirect, Link } from "wouter";
 
 export default function LandingPage() {
-  const { mutate: createCheckout, isPending } = useCreateCheckout();
   const { isAuthenticated } = useAuth();
 
   if (isAuthenticated) {
     return <Redirect to="/dashboard" />;
   }
-
-  const handlePurchase = () => {
-    createCheckout(undefined, {
-      onSuccess: (data) => {
-        window.location.href = data.url;
-      }
-    });
-  };
 
   return (
     <div className="flex flex-col items-center justify-center min-h-[80vh] text-center px-4">
@@ -42,14 +32,11 @@ export default function LandingPage() {
         </p>
 
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-8">
-          <Button 
-            size="lg" 
-            className="w-full sm:w-auto h-14 px-8 text-base"
-            onClick={handlePurchase}
-            isLoading={isPending}
-          >
-            Purchase Access ($49) <ArrowRight className="ml-2 w-5 h-5" />
-          </Button>
+          <Link href="/register">
+            <Button size="lg" className="w-full sm:w-auto h-14 px-8 text-base">
+              Get Free Access <ArrowRight className="ml-2 w-5 h-5" />
+            </Button>
+          </Link>
         </div>
 
         <div className="pt-16 grid grid-cols-1 sm:grid-cols-3 gap-6 text-left max-w-4xl mx-auto">

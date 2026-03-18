@@ -15,25 +15,24 @@ function createToken(userId: number) {
 router.post("/register", async (req, res) => {
   try {
     const { email, password, name, sessionId } = req.body;
-    if (!email || !password || !name || !sessionId) {
+    if (!email || !password || !name) {
       return res.status(400).json({ error: "All fields required" });
     }
 
     const stripeKey = process.env.STRIPE_SECRET_KEY;
-    if (!stripeKey) {
-      return res.status(500).json({ error: "Stripe not configured" });
-    }
 
-    const stripe = new Stripe(stripeKey);
-    let session: Stripe.Checkout.Session;
-    try {
-      session = await stripe.checkout.sessions.retrieve(sessionId);
-    } catch {
-      return res.status(400).json({ error: "Invalid session ID" });
-    }
-
-    if (session.payment_status !== "paid") {
-      return res.status(400).json({ error: "Payment not completed" });
+    // If Stripe is configured, verify payment session
+    if (stripeKey && sessionId) {
+      const stripe = new Stripe(stripeKey);
+      let session: Stripe.Checkout.Session;
+      try {
+        session = await stripe.checkout.sessions.retrieve(sessionId);
+      } catch {
+        return res.status(400).json({ error: "Invalid session ID" });
+      }
+      if (session.payment_status !== "paid") {
+        return res.status(400).json({ error: "Payment not completed" });
+      }
     }
 
     const existing = await db.select().from(usersTable).where(eq(usersTable.email, email)).limit(1);
@@ -47,7 +46,7 @@ router.post("/register", async (req, res) => {
       password: hashed,
       name,
       hasPaid: true,
-      stripeSessionId: sessionId,
+      stripeSessionId: sessionId || null,
     }).returning();
 
     const token = createToken(user.id);
