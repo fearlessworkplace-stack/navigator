@@ -1,4 +1,4 @@
-import { useState, useMemo } from "react";
+import { useState } from "react";
 import { useGetPatterns, useGetSymptoms } from "@workspace/api-client-react";
 import { Input } from "@/components/ui/input";
 import { PatternCard } from "@/components/PatternCard";
@@ -7,36 +7,38 @@ import { Link } from "wouter";
 
 export default function LibraryPage() {
   const [search, setSearch] = useState("");
-  const [selectedSymptom, setSelectedSymptom] = useState<number | undefined>();
+  const [activeFilter, setActiveFilter] = useState<{
+    id: number;
+    label: string;
+    patternIds: number[];
+  } | null>(null);
 
   const { data: allPatterns, isLoading: isLoadingPatterns } = useGetPatterns();
   const { data: symptoms } = useGetSymptoms();
 
-  const selectedSymptomData = useMemo(
-    () => symptoms?.find(s => s.id === selectedSymptom),
-    [symptoms, selectedSymptom]
-  );
+  function handleSymptomClick(symptom: { id: number; label: string; patternIds: number[] }) {
+    setSearch("");
+    setActiveFilter({ id: symptom.id, label: symptom.label, patternIds: symptom.patternIds });
+  }
 
-  const patterns = useMemo(() => {
-    if (!allPatterns) return [];
+  function clearFilter() {
+    setActiveFilter(null);
+  }
 
-    let result = allPatterns;
+  let visiblePatterns = allPatterns ?? [];
 
-    if (selectedSymptom && selectedSymptomData) {
-      const allowed = new Set(selectedSymptomData.patternIds as number[]);
-      result = result.filter(p => allowed.has(p.id));
-    }
+  if (activeFilter) {
+    const allowed = new Set(activeFilter.patternIds);
+    visiblePatterns = visiblePatterns.filter(p => allowed.has(p.id));
+  }
 
-    if (search.trim()) {
-      const lower = search.toLowerCase();
-      result = result.filter(p =>
-        p.name.toLowerCase().includes(lower) ||
-        p.bucket.toLowerCase().includes(lower)
-      );
-    }
-
-    return result;
-  }, [allPatterns, selectedSymptom, selectedSymptomData, search]);
+  if (search.trim()) {
+    const lower = search.toLowerCase();
+    visiblePatterns = visiblePatterns.filter(p =>
+      p.name.toLowerCase().includes(lower) ||
+      p.bucket.toLowerCase().includes(lower)
+    );
+  }
 
   return (
     <div className="space-y-10 py-6">
@@ -60,20 +62,21 @@ export default function LibraryPage() {
           value={search}
           onChange={(e) => {
             setSearch(e.target.value);
-            setSelectedSymptom(undefined);
+            setActiveFilter(null);
           }}
           className="h-14 pl-12 rounded-2xl bg-card border-white/10 text-lg shadow-sm"
         />
       </div>
 
-      {!search && symptoms && (
+      {!search && symptoms && symptoms.length > 0 && (
         <div className="space-y-4">
           <h3 className="text-sm font-medium text-muted-foreground uppercase tracking-wider">Navigate by Experience</h3>
           <div className="flex flex-wrap gap-2">
             <button
-              onClick={() => setSelectedSymptom(undefined)}
+              type="button"
+              onClick={clearFilter}
               className={`px-4 py-2 rounded-full text-sm font-medium transition-colors border ${
-                selectedSymptom === undefined
+                !activeFilter
                   ? "bg-primary text-primary-foreground border-primary"
                   : "bg-transparent border-white/10 text-muted-foreground hover:text-white hover:border-white/20"
               }`}
@@ -82,10 +85,11 @@ export default function LibraryPage() {
             </button>
             {symptoms.map(symptom => (
               <button
+                type="button"
                 key={symptom.id}
-                onClick={() => setSelectedSymptom(symptom.id)}
+                onClick={() => handleSymptomClick(symptom)}
                 className={`px-4 py-2 rounded-full text-sm font-medium transition-colors border ${
-                  selectedSymptom === symptom.id
+                  activeFilter?.id === symptom.id
                     ? "bg-primary text-primary-foreground border-primary"
                     : "bg-transparent border-white/10 text-muted-foreground hover:text-white hover:border-white/20"
                 }`}
@@ -97,13 +101,14 @@ export default function LibraryPage() {
         </div>
       )}
 
-      {selectedSymptom && selectedSymptomData && (
-        <div className="flex items-center gap-3 px-4 py-3 rounded-xl bg-primary/10 border border-primary/20 text-sm">
-          <span className="text-primary font-medium">Showing {patterns.length} behavior{patterns.length !== 1 ? "s" : ""} matching:</span>
-          <span className="text-white/80 flex-1">{selectedSymptomData.label}</span>
+      {activeFilter && (
+        <div className="flex items-center gap-3 px-4 py-3 rounded-xl bg-white/10 border border-white/20 text-sm">
+          <span className="font-medium">Showing {visiblePatterns.length} behavior{visiblePatterns.length !== 1 ? "s" : ""}:</span>
+          <span className="text-white/80 flex-1">{activeFilter.label}</span>
           <button
-            onClick={() => setSelectedSymptom(undefined)}
-            className="text-muted-foreground hover:text-white transition-colors"
+            type="button"
+            onClick={clearFilter}
+            className="text-white/60 hover:text-white transition-colors"
           >
             <X className="w-4 h-4" />
           </button>
@@ -115,9 +120,9 @@ export default function LibraryPage() {
           <div className="flex justify-center py-20">
             <Loader2 className="w-8 h-8 animate-spin text-muted-foreground" />
           </div>
-        ) : patterns.length > 0 ? (
+        ) : visiblePatterns.length > 0 ? (
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {patterns.map(pattern => (
+            {visiblePatterns.map(pattern => (
               <PatternCard key={pattern.id} pattern={pattern} />
             ))}
           </div>
