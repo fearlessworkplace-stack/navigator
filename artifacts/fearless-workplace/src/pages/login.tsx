@@ -82,7 +82,7 @@ export default function LoginPage() {
         </form>
 
         <div className="mt-6 text-center text-sm text-muted-foreground">
-          Don't have an account? <Link href="/" className="text-primary hover:underline">Purchase Access</Link>
+          Don't have an account? <Link href="/register" className="text-primary hover:underline">Create Account</Link>
         </div>
       </motion.div>
     </div>
