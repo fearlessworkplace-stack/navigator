@@ -28,7 +28,7 @@ export default function DashboardPage() {
             </div>
             <h2 className="text-2xl font-display font-semibold mb-3">Take the Assessment</h2>
             <p className="text-muted-foreground mb-8">
-              Answer 15 quick questions to identify the specific toxic patterns affecting your workplace.
+              Answer 15 quick questions to identify the specific toxic behaviors affecting your workplace.
             </p>
             <div className="flex items-center text-sm font-medium text-white group-hover:text-primary transition-colors">
               Start Assessment <ChevronRight className="ml-1 w-4 h-4" />
@@ -47,7 +47,7 @@ export default function DashboardPage() {
             </div>
             <h2 className="text-2xl font-display font-semibold mb-3">Browse the Library</h2>
             <p className="text-muted-foreground mb-8">
-              Explore all 80+ documented patterns, actionable scripts, and defense strategies.
+              Explore all 80+ documented behaviors, actionable scripts, and defense strategies.
             </p>
             <div className="flex items-center text-sm font-medium text-white group-hover:text-primary transition-colors">
               Open Library <ChevronRight className="ml-1 w-4 h-4" />

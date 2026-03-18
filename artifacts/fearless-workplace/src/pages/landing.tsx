@@ -38,7 +38,7 @@ export default function LandingPage() {
         </h1>
         
         <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-          A comprehensive pattern library and assessment tool designed to help you identify, document, and gracefully handle difficult workplace behaviors before they drain you.
+          A comprehensive behavior library and assessment tool designed to help you identify, document, and gracefully handle difficult workplace behaviors before they drain you.
         </p>
 
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-8">
@@ -54,7 +54,7 @@ export default function LandingPage() {
 
         <div className="pt-16 grid grid-cols-1 sm:grid-cols-3 gap-6 text-left max-w-4xl mx-auto">
           {[
-            "80+ Behavior Patterns documented",
+            "80+ Behaviors documented",
             "Actionable scripts & tactics",
             "15-point diagnostic assessment"
           ].map((feature, i) => (

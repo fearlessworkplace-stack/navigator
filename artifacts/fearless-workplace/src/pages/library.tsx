@@ -21,7 +21,7 @@ export default function LibraryPage() {
     <div className="space-y-10 py-6">
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
         <div>
-          <h1 className="text-4xl font-display font-bold mb-2">Pattern Library</h1>
+          <h1 className="text-4xl font-display font-bold mb-2">Behavior Library</h1>
           <p className="text-muted-foreground">Search by keyword or filter by what you're experiencing.</p>
         </div>
         
@@ -35,7 +35,7 @@ export default function LibraryPage() {
         <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
         <Input 
           type="text" 
-          placeholder="Search patterns (e.g., Micromanagement, Gaslighting)..." 
+          placeholder="Search behaviors (e.g., Micromanagement, Gaslighting)..." 
           value={search}
           onChange={(e) => {
             setSearch(e.target.value);
@@ -92,7 +92,7 @@ export default function LibraryPage() {
           </div>
         ) : (
           <div className="text-center py-20 p-8 border border-white/5 rounded-2xl bg-white/[0.02]">
-            <p className="text-muted-foreground text-lg mb-2">No patterns found</p>
+            <p className="text-muted-foreground text-lg mb-2">No behaviors found</p>
             <p className="text-sm text-muted-foreground/60">Try adjusting your search terms or filters.</p>
           </div>
         )}

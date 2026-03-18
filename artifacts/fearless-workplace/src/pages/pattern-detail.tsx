@@ -25,7 +25,7 @@ export default function PatternDetailPage() {
   if (!pattern) {
     return (
       <div className="text-center py-20">
-        <h2 className="text-2xl font-bold mb-4">Pattern not found</h2>
+        <h2 className="text-2xl font-bold mb-4">Behavior not found</h2>
         <Link href="/library" className="text-primary hover:underline">Return to library</Link>
       </div>
     );
@@ -126,7 +126,7 @@ export default function PatternDetailPage() {
         {/* Related */}
         {pattern.relatedPatterns && pattern.relatedPatterns.length > 0 && (
           <section className="pt-12 mt-12 border-t border-white/5">
-            <h2 className="text-xl font-display font-semibold mb-6">Related Patterns</h2>
+            <h2 className="text-xl font-display font-semibold mb-6">Related Behaviors</h2>
             <div className="flex flex-wrap gap-3">
               {pattern.relatedPatterns.map(rp => (
                 <Link 
