@@ -15,6 +15,7 @@
     "fix-renamed-patterns": "tsx ./src/fix-renamed-patterns.ts",
     "fix-last-pattern": "tsx ./src/fix-last-pattern.ts",
     "rewrite-plain-language": "tsx ./src/rewrite-plain-language.ts",
+    "insert-new-behaviors": "tsx ./src/insert-new-behaviors.ts",
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {

@@ -54,9 +54,9 @@ export default function LandingPage() {
 
         <div className="pt-16 grid grid-cols-1 sm:grid-cols-3 gap-6 text-left max-w-4xl mx-auto">
           {[
-            "80+ Behaviors documented",
+            "95 Behaviors documented",
             "Actionable scripts & tactics",
-            "15-point diagnostic assessment"
+            "24-question diagnostic assessment"
           ].map((feature, i) => (
             <div key={i} className="flex items-start gap-3 text-sm text-muted-foreground">
               <CheckCircle2 className="w-5 h-5 text-primary shrink-0" />

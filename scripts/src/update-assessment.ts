@@ -9,15 +9,15 @@ async function main() {
 
   const ids = (slugs: string[]) => slugs.map(s => bySlug[s]).filter(Boolean);
 
-  // 20 questions — together they cover all 80 patterns
+  // 24 questions — together they cover all 95 patterns
   const questions = [
     {
       text: "Your manager checks in multiple times a day, requires you to copy them on every email, or needs to approve minor decisions before you can move forward.",
-      slugs: ["micromanaging", "constant-status-pings", "approval-bottleneck", "control-via-meetings"],
+      slugs: ["micromanaging", "constant-status-pings", "approval-bottleneck", "calendar-control"],
     },
     {
       text: "Your work gets rewritten without clear criteria, you are required to follow overly rigid steps for simple tasks, or the definition of success keeps shifting before you finish.",
-      slugs: ["rewriting-work", "over-process", "undefined-success-criteria", "scope-creep"],
+      slugs: ["rewriting-work", "excessive-process-requirements", "undefined-success-criteria", "scope-creep"],
     },
     {
       text: "Everything is labeled urgent, crises repeat without any postmortem, or you get tasks dumped on you right before deadlines with no lead time.",
@@ -29,7 +29,7 @@ async function main() {
     },
     {
       text: "Someone cannot accept being wrong, rewards agreement and punishes dissent, or puts on a confident front while avoiding specific commitments.",
-      slugs: ["cannot-be-wrong", "loyalty-tests", "performative-confidence", "image-over-substance"],
+      slugs: ["refuses-to-be-wrong", "loyalty-tests", "performative-confidence", "image-over-substance"],
     },
     {
       text: "Your ideas or work show up credited to someone else, your name is absent from deliverables you created, or your contribution is summarized inaccurately to leadership.",
@@ -37,19 +37,19 @@ async function main() {
     },
     {
       text: "Direction is given verbally and not confirmed in writing, approvals are vague and then disputed later, or you are asked not to document something.",
-      slugs: ["verbal-only-direction", "vague-approval", "engineered-deniability", "denies-agreement"],
+      slugs: ["verbal-only-instructions", "vague-approval", "engineered-deniability", "denies-agreement"],
     },
     {
       text: "Decisions are deferred with 'we will see,' questions get non-answers, or meetings end with no owners, no deadlines, and no record.",
-      slugs: ["we-will-see", "non-answer-replies", "endless-deferral", "meeting-ends-with-no-decisions"],
+      slugs: ["won-t-commit", "non-answer-replies", "endless-deferral", "meeting-ends-with-no-decisions"],
     },
     {
       text: "You receive conflicting instructions and are left to choose at your own risk, nobody owns the final decision, roles overlap without clarity, or you are given tasks without the context needed to execute them.",
-      slugs: ["conflicting-instructions", "no-ownership", "unclear-roles", "context-starvation"],
+      slugs: ["conflicting-instructions", "no-ownership", "unclear-roles", "withholds-context"],
     },
     {
       text: "Decisions or commitments are denied after the fact, history gets rewritten selectively, or the same direction gets reversed repeatedly with no acknowledgment.",
-      slugs: ["rewrites-history", "selective-memory", "institutional-amnesia", "unowned-reversals"],
+      slugs: ["rewrites-history", "selective-memory", "institutional-amnesia", "unacknowledged-u-turns"],
     },
     {
       text: "When something goes wrong you are identified as the cause even though you followed direction, or a retroactive standard appears after you delivered work that met the original brief.",
@@ -69,15 +69,15 @@ async function main() {
     },
     {
       text: "Criticism is attributed to vague unnamed others, a clique gets different treatment than the rest of the team, or communication happens through intermediaries instead of directly with you.",
-      slugs: ["triangulation", "people-are-saying", "clique-favoritism", "information-withholding"],
+      slugs: ["triangulation", "anonymous-accusations", "clique-favoritism", "information-withholding"],
     },
     {
       text: "Communication stopped after a disagreement, you were removed from meetings or projects after raising something, or meetings are scheduled at times that are impossible for you.",
-      slugs: ["silent-treatment", "visibility-stripping", "schedule-punishment", "sudden-nitpicking"],
+      slugs: ["silent-treatment", "visibility-stripping", "punitive-scheduling", "sudden-nitpicking"],
     },
     {
       text: "Rules apply to you differently than to others, access to tools or resources is withheld, or the appearance of compliance is prioritized over actual practice.",
-      slugs: ["selective-discipline", "resource-withholding", "favorites-get-exceptions", "compliance-theater"],
+      slugs: ["selective-discipline", "withholding-resources", "favorites-get-exceptions", "compliance-theater"],
     },
     {
       text: "Your job keeps expanding without acknowledgment, you feel pressure to work nights or weekends as proof of commitment, or small requests escalate into ongoing expectations.",
@@ -85,18 +85,34 @@ async function main() {
     },
     {
       text: "Tasks arrive without context and the person who assigned them is unavailable when you have questions, resources are withheld as leverage, or the meeting load has replaced actual execution.",
-      slugs: ["dump-then-disappear", "resource-scarcity-leverage", "meeting-inflation", "no-win-delegation"],
+      slugs: ["dump-then-disappear", "uses-resources-as-leverage", "too-many-meetings", "assigned-responsibility-without-authority"],
     },
     {
       text: "You have been asked to proceed despite known risk, told to keep something verbal rather than in writing, asked to sign off on risk you do not have authority to own, or faced negative consequences for raising a concern.",
-      slugs: ["pressure-to-bend-rules", "do-it-anyway", "risk-dumped-on-you", "retaliation-for-raising-risk"],
+      slugs: ["pressure-to-bend-rules", "told-to-ignore-risk", "risk-dumped-on-you", "retaliation-for-raising-risk"],
+    },
+    {
+      text: "Someone makes cutting jokes at your expense delivered as humor, reacts with sudden disproportionate fury when given mild feedback, shows visible contempt through eye rolls or dismissive sighing when you speak, or uses volume and physical presence to shut down conversations.",
+      slugs: ["sarcasm-as-weapon", "narcissistic-rage", "contempt-and-dismissiveness", "intimidation"],
+    },
+    {
+      text: "Someone invokes past favors or loyalty to pressure your compliance, consistently portrays themselves as the wronged party when concerns are raised, loudly announces their suffering to create obligation, or reacts with explosive anger when their ego is threatened.",
+      slugs: ["guilt-tripping", "victim-acting", "martyrdom", "hostile-aggression"],
+    },
+    {
+      text: "Someone denies events that clearly happened or tells you that you are misremembering, consistently raises problems without proposing any solutions, derails meetings by pulling focus back to themselves with tangential stories, or waits to be told exactly what to do even when their independent judgment is clearly expected.",
+      slugs: ["gaslighting", "chronic-complaining", "attention-seeking-disruption", "passive-helplessness"],
+    },
+    {
+      text: "The same people consistently receive better opportunities and more flexibility regardless of their actual performance, someone claims inability to do tasks that keep landing on your plate but reappears when credit is available, or someone inserts themselves into finished work to appear more involved than they were.",
+      slugs: ["favoritism", "weaponized-helplessness", "credit-seeking"],
     },
   ];
 
   console.log("Clearing old assessment questions...");
   await db.delete(assessmentQuestionsTable);
 
-  console.log("Inserting updated questions covering all 80 patterns...");
+  console.log("Inserting updated questions covering all 95 patterns...");
   for (const q of questions) {
     const patternIds = ids(q.slugs);
     await db.insert(assessmentQuestionsTable).values({ text: q.text, patternIds });
