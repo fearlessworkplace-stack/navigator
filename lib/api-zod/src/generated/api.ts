@@ -171,6 +171,7 @@ export const SubmitAssessmentResponse = zod.object({
       score: zod.number(),
     }),
   ),
+  totalMatched: zod.number(),
 });
 
 /**

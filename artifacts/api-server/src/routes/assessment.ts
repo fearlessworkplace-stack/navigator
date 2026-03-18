@@ -38,14 +38,13 @@ router.post("/submit", async (req, res) => {
       }
     }
 
-    const sortedPatternIds = Object.entries(patternScores)
-      .sort(([, a], [, b]) => b - a)
-      .slice(0, 3)
-      .map(([id]) => parseInt(id));
+    const sorted = Object.entries(patternScores)
+      .sort(([, a], [, b]) => b - a);
 
-    const sortedAll = Object.entries(patternScores)
-      .sort(([, a], [, b]) => b - a)
-      .slice(0, 5)
+    const totalMatched = sorted.length;
+
+    const topIds = sorted
+      .slice(0, 10)
       .map(([id]) => parseInt(id));
 
     const allPatterns = await db.select({
@@ -56,20 +55,20 @@ router.post("/submit", async (req, res) => {
       whatItIs: patternsTable.whatItIs,
     }).from(patternsTable);
 
-    const topPatterns = sortedAll
+    const topPatterns = topIds
       .map(id => allPatterns.find(p => p.id === id))
       .filter(Boolean) as Array<{ id: number; name: string; slug: string; bucket: string; whatItIs: string }>;
 
-    const scores = Object.entries(patternScores).map(([id, score]) => {
+    const scores = sorted.map(([id, score]) => {
       const pattern = allPatterns.find(p => p.id === parseInt(id));
       return {
         patternId: parseInt(id),
         patternName: pattern?.name || "Unknown",
         score,
       };
-    }).sort((a, b) => b.score - a.score);
+    });
 
-    return res.json({ topPatterns, scores });
+    return res.json({ topPatterns, scores, totalMatched });
   } catch (err) {
     console.error("Submit assessment error:", err);
     return res.status(500).json({ error: "Failed to submit assessment" });

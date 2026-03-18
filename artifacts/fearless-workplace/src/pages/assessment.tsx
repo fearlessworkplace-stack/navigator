@@ -45,7 +45,14 @@ export default function AssessmentPage() {
       <div className="max-w-4xl mx-auto space-y-8 py-8 animate-in fade-in duration-500">
         <div className="text-center mb-12">
           <h1 className="text-3xl md:text-5xl font-display font-bold mb-4 text-gradient">Your Results</h1>
-          <p className="text-muted-foreground text-lg">Based on your answers, these are the most likely behaviors you're experiencing.</p>
+          <p className="text-muted-foreground text-lg">
+            {results.totalMatched > 10
+              ? `Your answers flagged ${results.totalMatched} behaviors. Here are the top ${results.topPatterns.length} most strongly matched.`
+              : results.totalMatched > 0
+              ? `Based on your answers, ${results.totalMatched === results.topPatterns.length ? "these are" : `here are the top ${results.topPatterns.length} of ${results.totalMatched}`} the behaviors most likely affecting your workplace.`
+              : "Based on your answers, these are the behaviors most likely affecting your workplace."
+            }
+          </p>
         </div>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -56,7 +63,7 @@ export default function AssessmentPage() {
 
         {results.topPatterns.length === 0 && (
           <div className="text-center py-12 p-8 border border-white/10 rounded-2xl bg-white/5">
-            <p className="text-muted-foreground">We couldn't clearly identify a specific behavior based on these answers.</p>
+            <p className="text-muted-foreground">No behaviors were strongly matched. Try answering "Sometimes" where things occasionally apply.</p>
           </div>
         )}
 

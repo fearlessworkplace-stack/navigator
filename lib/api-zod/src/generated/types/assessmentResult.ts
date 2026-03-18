@@ -11,4 +11,5 @@ import type { PatternSummary } from "./patternSummary";
 export interface AssessmentResult {
   topPatterns: PatternSummary[];
   scores: PatternScore[];
+  totalMatched: number;
 }

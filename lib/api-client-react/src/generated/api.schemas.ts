@@ -109,6 +109,7 @@ export interface PatternScore {
 export interface AssessmentResult {
   topPatterns: PatternSummary[];
   scores: PatternScore[];
+  totalMatched: number;
 }
 
 export interface CheckoutResponse {

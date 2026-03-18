@@ -499,9 +499,12 @@ components:
           type: array
           items:
             $ref: "#/components/schemas/PatternScore"
+        totalMatched:
+          type: integer
       required:
         - topPatterns
         - scores
+        - totalMatched
 
     PatternScore:
       type: object
