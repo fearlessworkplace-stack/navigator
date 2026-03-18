@@ -1,36 +1,36 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@300;400;500;600;700&display=swap');
 @import "tailwindcss";
 
-@theme inline {
+@theme {
   --font-sans: 'Inter', sans-serif;
   --font-display: 'Outfit', sans-serif;
 
-  --color-background: hsl(195 55% 20%);
+  --color-background: hsl(194 70% 38%);
   --color-foreground: hsl(0 0% 98%);
   
-  --color-card: hsl(195 50% 24%);
+  --color-card: hsl(194 65% 43%);
   --color-card-foreground: hsl(0 0% 98%);
   
-  --color-popover: hsl(195 50% 24%);
+  --color-popover: hsl(194 65% 43%);
   --color-popover-foreground: hsl(0 0% 98%);
   
   --color-primary: hsl(38 90% 58%);
   --color-primary-foreground: hsl(30 40% 10%);
   
-  --color-secondary: hsl(195 40% 23%);
+  --color-secondary: hsl(194 55% 46%);
   --color-secondary-foreground: hsl(0 0% 98%);
   
-  --color-muted: hsl(195 35% 23%);
-  --color-muted-foreground: hsl(195 20% 68%);
+  --color-muted: hsl(194 50% 46%);
+  --color-muted-foreground: hsl(194 30% 88%);
   
-  --color-accent: hsl(195 45% 28%);
+  --color-accent: hsl(194 60% 50%);
   --color-accent-foreground: hsl(0 0% 98%);
   
-  --color-destructive: hsl(0 62.8% 30.6%);
+  --color-destructive: hsl(0 62.8% 40%);
   --color-destructive-foreground: hsl(0 0% 98%);
   
-  --color-border: hsl(195 35% 28%);
-  --color-input: hsl(195 35% 28%);
+  --color-border: hsl(194 50% 50%);
+  --color-input: hsl(194 50% 50%);
   --color-ring: hsl(38 90% 58%);
 
   --radius-lg: 0.75rem;
@@ -48,7 +48,8 @@
   }
   
   body {
-    @apply bg-background text-foreground font-sans antialiased selection:bg-primary/20 selection:text-primary min-h-screen flex flex-col;
+    @apply text-foreground font-sans antialiased selection:bg-primary/20 selection:text-primary min-h-screen flex flex-col;
+    background-color: hsl(194, 70%, 38%);
   }
 
   h1, h2, h3, h4, h5, h6 {
