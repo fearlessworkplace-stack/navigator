@@ -21,16 +21,16 @@ export default function DashboardPage() {
           <motion.div 
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
-            className="group cursor-pointer h-full p-8 rounded-3xl bg-gradient-to-br from-white/5 to-transparent border border-white/10 hover:border-white/20 transition-colors"
+            className="group cursor-pointer h-full p-8 rounded-3xl bg-gradient-to-br from-primary/15 to-primary/5 border border-primary/20 hover:border-primary/40 transition-colors"
           >
-            <div className="w-14 h-14 bg-white/10 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-primary/20 transition-colors">
-              <ClipboardList className="w-7 h-7 text-white group-hover:text-primary transition-colors" />
+            <div className="w-14 h-14 bg-primary/20 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-primary/30 transition-colors">
+              <ClipboardList className="w-7 h-7 text-primary transition-colors" />
             </div>
             <h2 className="text-2xl font-display font-semibold mb-3">Take the Assessment</h2>
             <p className="text-muted-foreground mb-8">
-              Answer 15 quick questions to identify the specific toxic behaviors affecting your workplace.
+              Answer 24 questions to identify the specific toxic behaviors affecting your workplace.
             </p>
-            <div className="flex items-center text-sm font-medium text-white group-hover:text-primary transition-colors">
+            <div className="flex items-center text-sm font-medium text-primary transition-colors">
               Start Assessment <ChevronRight className="ml-1 w-4 h-4" />
             </div>
           </motion.div>
@@ -40,16 +40,16 @@ export default function DashboardPage() {
           <motion.div 
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
-            className="group cursor-pointer h-full p-8 rounded-3xl bg-gradient-to-br from-white/5 to-transparent border border-white/10 hover:border-white/20 transition-colors"
+            className="group cursor-pointer h-full p-8 rounded-3xl bg-gradient-to-br from-primary/15 to-primary/5 border border-primary/20 hover:border-primary/40 transition-colors"
           >
-            <div className="w-14 h-14 bg-white/10 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-primary/20 transition-colors">
-              <BookOpen className="w-7 h-7 text-white group-hover:text-primary transition-colors" />
+            <div className="w-14 h-14 bg-primary/20 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-primary/30 transition-colors">
+              <BookOpen className="w-7 h-7 text-primary transition-colors" />
             </div>
             <h2 className="text-2xl font-display font-semibold mb-3">Browse the Library</h2>
             <p className="text-muted-foreground mb-8">
-              Explore all 80+ documented behaviors, actionable scripts, and defense strategies.
+              Explore all 95 documented behaviors, actionable scripts, and defense strategies.
             </p>
-            <div className="flex items-center text-sm font-medium text-white group-hover:text-primary transition-colors">
+            <div className="flex items-center text-sm font-medium text-primary transition-colors">
               Open Library <ChevronRight className="ml-1 w-4 h-4" />
             </div>
           </motion.div>
