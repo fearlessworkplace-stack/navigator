@@ -30,7 +30,7 @@ export default function LandingPage() {
         className="max-w-3xl space-y-8"
       >
         <div className="mb-4">
-          <img src="/logo.png" alt="Fearless Workplace" className="h-24 w-auto mx-auto" />
+          <img src="/logo.png" alt="Fearless Workplace" className="h-32 w-auto mx-auto" />
         </div>
         
         <h1 className="text-5xl md:text-7xl font-display font-bold tracking-tight text-gradient">

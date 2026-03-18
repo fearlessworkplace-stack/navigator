@@ -32,7 +32,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
       <header className="sticky top-0 z-50 glass-panel border-b border-white/5">
         <div className="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
           <Link href={user ? "/dashboard" : "/"} className="flex items-center hover:opacity-80 transition-opacity">
-            <img src="/logo.png" alt="Fearless Workplace" className="h-12 w-auto" />
+            <img src="/logo.png" alt="Fearless Workplace" className="h-14 w-auto" />
           </Link>
 
           {user && (
