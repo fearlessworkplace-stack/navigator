@@ -1,4 +1,4 @@
-import { pgTable, serial, text, jsonb, timestamp } from "drizzle-orm/pg-core";
+import { pgTable, serial, integer, text, jsonb, timestamp } from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod/v4";
 
@@ -38,3 +38,16 @@ export const assessmentQuestionsTable = pgTable("assessment_questions", {
   text: text("text").notNull(),
   patternIds: jsonb("pattern_ids").notNull().$type<number[]>(),
 });
+
+export const eventsTable = pgTable("events", {
+  id: serial("id").primaryKey(),
+  eventType: text("event_type").notNull(),
+  patternId: integer("pattern_id"),
+  patternSlug: text("pattern_slug"),
+  patternName: text("pattern_name"),
+  userId: integer("user_id"),
+  metadata: jsonb("metadata").$type<Record<string, unknown>>(),
+  createdAt: timestamp("created_at").notNull().defaultNow(),
+});
+
+export type Event = typeof eventsTable.$inferSelect;

@@ -3,6 +3,26 @@ import { count } from "drizzle-orm";
 import { sql } from "drizzle-orm";
 import rawSeedData from "./seed-data.json";
 
+export async function ensureSchema(): Promise<void> {
+  try {
+    await db.execute(sql`
+      CREATE TABLE IF NOT EXISTS events (
+        id SERIAL PRIMARY KEY,
+        event_type TEXT NOT NULL,
+        pattern_id INTEGER,
+        pattern_slug TEXT,
+        pattern_name TEXT,
+        user_id INTEGER,
+        metadata JSONB,
+        created_at TIMESTAMP NOT NULL DEFAULT NOW()
+      )
+    `);
+    console.log("Schema check complete.");
+  } catch (err) {
+    console.error("Schema check failed:", err);
+  }
+}
+
 interface SeedPattern {
   id: number;
   name: string;

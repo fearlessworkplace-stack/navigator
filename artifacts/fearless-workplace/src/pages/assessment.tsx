@@ -1,10 +1,11 @@
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useGetAssessmentQuestions, useSubmitAssessment, type AssessmentAnswerValue } from "@workspace/api-client-react";
 import { Button } from "@/components/ui/button";
 import { motion, AnimatePresence } from "framer-motion";
 import { PatternCard } from "@/components/PatternCard";
 import { Loader2, ArrowLeft, RotateCcw } from "lucide-react";
 import { Link } from "wouter";
+import { track } from "@/lib/track";
 
 export default function AssessmentPage() {
   const { data: questions, isLoading: isLoadingQuestions } = useGetAssessmentQuestions();
@@ -12,6 +13,20 @@ export default function AssessmentPage() {
   
   const [currentIndex, setCurrentIndex] = useState(0);
   const [answers, setAnswers] = useState<Record<number, AssessmentAnswerValue>>({});
+  const startTracked = useRef(false);
+
+  useEffect(() => {
+    if (questions && questions.length > 0 && !startTracked.current) {
+      startTracked.current = true;
+      track({ type: "assessment_start" });
+    }
+  }, [questions]);
+
+  useEffect(() => {
+    if (results) {
+      track({ type: "assessment_complete", metadata: { totalMatched: results.totalMatched } });
+    }
+  }, [results]);
 
   if (isLoadingQuestions) {
     return <div className="flex h-[50vh] items-center justify-center"><Loader2 className="w-8 h-8 animate-spin text-muted-foreground" /></div>;

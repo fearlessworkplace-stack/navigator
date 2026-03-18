@@ -94,3 +94,31 @@ Generated React Query hooks and fetch client from the OpenAPI spec (e.g. `useHea
 ### `scripts` (`@workspace/scripts`)
 
 Utility scripts package. Each script is a `.ts` file in `src/` with a corresponding npm script in `package.json`. Run scripts via `pnpm --filter @workspace/scripts run <script>`. Scripts can import any workspace package (e.g., `@workspace/db`) by adding it as a dependency in `scripts/package.json`.
+
+## Fearless Workplace App
+
+### Database Tables
+- `patterns` — 95 workplace behavior patterns
+- `symptoms` — 20 symptom descriptions mapped to pattern IDs
+- `assessment_questions` — 24 assessment questions mapped to pattern IDs
+- `users` — registered users (JWT auth, hasPaid flag)
+- `events` — usage analytics events (pattern_view, search, assessment_start, assessment_complete)
+
+### Production Startup (api-server/src/seed.ts + index.ts)
+On startup, the server automatically:
+1. Runs `ensureSchema()` — creates the `events` table if it doesn't exist (idempotent)
+2. Runs `seedIfEmpty()` — inserts all 95 patterns, 20 symptoms, 24 questions if DB is empty
+
+Seed data is bundled into `dist/index.cjs` (1.7MB) from `src/seed-data.json`.
+
+### Analytics
+- `POST /api/analytics/event` — fire-and-forget event logging (no auth required)
+- `GET /api/analytics/summary` — aggregated stats (requires JWT auth)
+- Frontend tracking: `src/lib/track.ts` — `track()` utility used in pattern-detail, library, assessment
+- Analytics dashboard: `/analytics` route visible to all logged-in users
+
+### Auth
+- JWT tokens in localStorage (`fearless_token`)
+- Global fetch interceptor in App.tsx injects `Authorization: Bearer` header
+- Free access mode: register at `/register` without Stripe (hasPaid set to true automatically)
+- Stripe: add `STRIPE_SECRET_KEY` env var to enable payment gate

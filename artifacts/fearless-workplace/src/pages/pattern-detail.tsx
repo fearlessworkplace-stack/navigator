@@ -1,6 +1,8 @@
+import { useEffect } from "react";
 import { useRoute, Link } from "wouter";
 import { useGetPatterns, useGetPattern } from "@workspace/api-client-react";
 import { ArrowLeft, Loader2, Lightbulb, AlertTriangle, FileText, BookMarked } from "lucide-react";
+import { track } from "@/lib/track";
 
 export default function PatternDetailPage() {
   const [, params] = useRoute("/library/pattern/:slug");
@@ -17,6 +19,12 @@ export default function PatternDetailPage() {
       enabled: !!patternId
     }
   });
+
+  useEffect(() => {
+    if (pattern) {
+      track({ type: "pattern_view", patternId: pattern.id, patternSlug: pattern.slug, patternName: pattern.name });
+    }
+  }, [pattern?.id]);
 
   if (isLoadingAll || isLoadingDetail) {
     return <div className="flex h-[50vh] items-center justify-center"><Loader2 className="w-8 h-8 animate-spin text-muted-foreground" /></div>;

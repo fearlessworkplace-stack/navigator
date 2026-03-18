@@ -1,5 +1,5 @@
 import app from "./app";
-import { seedIfEmpty } from "./seed";
+import { seedIfEmpty, ensureSchema } from "./seed";
 
 const rawPort = process.env["PORT"];
 
@@ -17,5 +17,5 @@ if (Number.isNaN(port) || port <= 0) {
 
 app.listen(port, () => {
   console.log(`Server listening on port ${port}`);
-  seedIfEmpty().catch(console.error);
+  ensureSchema().then(() => seedIfEmpty()).catch(console.error);
 });
