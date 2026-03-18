@@ -118,6 +118,7 @@ export const GetPatternResponse = zod.object({
       bucket: zod.string(),
     }),
   ),
+  references: zod.array(zod.string()),
 });
 
 /**

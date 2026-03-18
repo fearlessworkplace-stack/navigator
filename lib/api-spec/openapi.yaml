@@ -411,6 +411,10 @@ components:
           type: array
           items:
             $ref: "#/components/schemas/PatternSummary"
+        references:
+          type: array
+          items:
+            type: string
       required:
         - id
         - name
@@ -428,6 +432,7 @@ components:
         - watchFor
         - documentationTips
         - relatedPatterns
+        - references
 
     Symptom:
       type: object

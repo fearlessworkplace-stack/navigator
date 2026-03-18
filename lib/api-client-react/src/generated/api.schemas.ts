@@ -67,6 +67,7 @@ export interface PatternDetail {
   watchFor: string;
   documentationTips: string[];
   relatedPatterns: PatternSummary[];
+  references: string[];
 }
 
 export interface Symptom {

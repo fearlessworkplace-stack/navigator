@@ -1,6 +1,6 @@
 import { useRoute, Link } from "wouter";
 import { useGetPatterns, useGetPattern } from "@workspace/api-client-react";
-import { ArrowLeft, Loader2, Lightbulb, ShieldAlert, AlertTriangle, FileText } from "lucide-react";
+import { ArrowLeft, Loader2, Lightbulb, AlertTriangle, FileText, BookMarked } from "lucide-react";
 
 export default function PatternDetailPage() {
   const [, params] = useRoute("/library/pattern/:slug");
@@ -138,6 +138,23 @@ export default function PatternDetailPage() {
                 </Link>
               ))}
             </div>
+          </section>
+        )}
+
+        {/* References */}
+        {pattern.references && pattern.references.length > 0 && (
+          <section className="pt-12 mt-12 border-t border-white/5">
+            <h2 className="text-xl font-display font-semibold mb-6 flex items-center gap-2">
+              <BookMarked className="text-primary w-5 h-5" /> Research References
+            </h2>
+            <ol className="space-y-3 list-none">
+              {pattern.references.map((ref, i) => (
+                <li key={i} className="flex items-start gap-3 text-sm text-muted-foreground leading-relaxed">
+                  <span className="mt-0.5 text-xs font-mono text-primary/70 shrink-0 w-5 text-right">{i + 1}.</span>
+                  <span>{ref}</span>
+                </li>
+              ))}
+            </ol>
           </section>
         )}
 
