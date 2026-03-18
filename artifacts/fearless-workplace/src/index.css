@@ -5,33 +5,33 @@
   --font-sans: 'Inter', sans-serif;
   --font-display: 'Outfit', sans-serif;
 
-  --color-background: hsl(195 40% 7%);
+  --color-background: hsl(195 55% 10%);
   --color-foreground: hsl(0 0% 98%);
   
-  --color-card: hsl(195 35% 10%);
+  --color-card: hsl(195 50% 13%);
   --color-card-foreground: hsl(0 0% 98%);
   
-  --color-popover: hsl(195 35% 10%);
+  --color-popover: hsl(195 50% 13%);
   --color-popover-foreground: hsl(0 0% 98%);
   
-  --color-primary: hsl(195 55% 42%);
+  --color-primary: hsl(195 60% 45%);
   --color-primary-foreground: hsl(0 0% 98%);
   
-  --color-secondary: hsl(195 30% 14%);
+  --color-secondary: hsl(195 40% 17%);
   --color-secondary-foreground: hsl(0 0% 98%);
   
-  --color-muted: hsl(195 25% 14%);
-  --color-muted-foreground: hsl(195 15% 65%);
+  --color-muted: hsl(195 35% 17%);
+  --color-muted-foreground: hsl(195 20% 65%);
   
-  --color-accent: hsl(195 35% 20%);
+  --color-accent: hsl(195 45% 22%);
   --color-accent-foreground: hsl(0 0% 98%);
   
   --color-destructive: hsl(0 62.8% 30.6%);
   --color-destructive-foreground: hsl(0 0% 98%);
   
-  --color-border: hsl(195 25% 18%);
-  --color-input: hsl(195 25% 18%);
-  --color-ring: hsl(195 55% 42%);
+  --color-border: hsl(195 35% 22%);
+  --color-input: hsl(195 35% 22%);
+  --color-ring: hsl(195 60% 45%);
 
   --radius-lg: 0.75rem;
   --radius-md: 0.5rem;
