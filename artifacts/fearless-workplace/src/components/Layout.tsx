@@ -1,6 +1,6 @@
 import { Link, useLocation } from "wouter";
 import { useAuth } from "@/contexts/AuthContext";
-import { Shield, User, LogOut, Menu, X } from "lucide-react";
+import { User, LogOut, Menu, X } from "lucide-react";
 import { Button } from "./ui/button";
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -31,10 +31,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
     <div className="min-h-screen flex flex-col">
       <header className="sticky top-0 z-50 glass-panel border-b border-white/5">
         <div className="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
-          <Link href={user ? "/dashboard" : "/"} className="flex items-center gap-2 text-white hover:opacity-80 transition-opacity">
-            <Shield className="w-6 h-6" />
-            <span className="font-display font-semibold tracking-tight text-lg hidden sm:block">Fearless Workplace</span>
-            <span className="font-display font-semibold tracking-tight text-lg sm:hidden">Fearless</span>
+          <Link href={user ? "/dashboard" : "/"} className="flex items-center hover:opacity-80 transition-opacity">
+            <img src="/logo.png" alt="Fearless Workplace" className="h-10 w-auto" />
           </Link>
 
           {user && (

@@ -1,6 +1,6 @@
 import { useCreateCheckout } from "@workspace/api-client-react";
 import { Button } from "@/components/ui/button";
-import { Shield, ArrowRight, CheckCircle2 } from "lucide-react";
+import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { motion } from "framer-motion";
 import { useAuth } from "@/contexts/AuthContext";
 import { Redirect } from "wouter";
@@ -29,8 +29,8 @@ export default function LandingPage() {
         transition={{ duration: 0.5 }}
         className="max-w-3xl space-y-8"
       >
-        <div className="inline-flex items-center justify-center p-3 bg-white/5 rounded-full mb-4">
-          <Shield className="w-8 h-8 text-primary" />
+        <div className="mb-4">
+          <img src="/logo.png" alt="Fearless Workplace" className="h-16 w-auto mx-auto" />
         </div>
         
         <h1 className="text-5xl md:text-7xl font-display font-bold tracking-tight text-gradient">
