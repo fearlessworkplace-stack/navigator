@@ -13,7 +13,7 @@ export default function LibraryPage() {
     patternIds: number[];
   } | null>(null);
 
-  const { data: allPatterns, isLoading: isLoadingPatterns } = useGetPatterns();
+  const { data: allPatterns, isLoading: isLoadingPatterns, isError, error } = useGetPatterns();
   const { data: symptoms } = useGetSymptoms();
 
   function handleSymptomClick(symptom: { id: number; label: string; patternIds: number[] }) {
@@ -125,6 +125,11 @@ export default function LibraryPage() {
             {visiblePatterns.map(pattern => (
               <PatternCard key={pattern.id} pattern={pattern} />
             ))}
+          </div>
+        ) : isError ? (
+          <div className="text-center py-20 p-8 border border-destructive/20 rounded-2xl bg-destructive/5">
+            <p className="text-destructive text-lg mb-2">Could not load behaviors</p>
+            <p className="text-sm text-muted-foreground/60">{(error as any)?.message || "API error — please try refreshing the page."}</p>
           </div>
         ) : (
           <div className="text-center py-20 p-8 border border-white/5 rounded-2xl bg-white/[0.02]">
