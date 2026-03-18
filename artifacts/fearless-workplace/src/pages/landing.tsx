@@ -44,7 +44,7 @@ export default function LandingPage() {
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-8">
           <Button 
             size="lg" 
-            className="w-full sm:w-auto h-14 px-8 text-base bg-white text-black hover:bg-white/90"
+            className="w-full sm:w-auto h-14 px-8 text-base"
             onClick={handlePurchase}
             isLoading={isPending}
           >
