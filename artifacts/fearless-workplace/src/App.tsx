@@ -17,6 +17,7 @@ import LibraryPage from "./pages/library";
 import PatternDetailPage from "./pages/pattern-detail";
 import AzIndexPage from "./pages/az-index";
 import AnalyticsPage from "./pages/analytics";
+import MyResultsPage from "./pages/my-results";
 
 // Setup global fetch interceptor to inject Authorization header
 const originalFetch = window.fetch;
@@ -85,6 +86,10 @@ function Router() {
 
         <Route path="/analytics">
           <ProtectedRoute component={AnalyticsPage} />
+        </Route>
+
+        <Route path="/my-results">
+          <ProtectedRoute component={MyResultsPage} />
         </Route>
 
         <Route component={NotFound} />

@@ -17,6 +17,15 @@ export async function ensureSchema(): Promise<void> {
         created_at TIMESTAMP NOT NULL DEFAULT NOW()
       )
     `);
+    await db.execute(sql`
+      CREATE TABLE IF NOT EXISTS assessment_results (
+        id SERIAL PRIMARY KEY,
+        user_id INTEGER NOT NULL,
+        top_pattern_ids JSONB NOT NULL,
+        total_matched INTEGER NOT NULL,
+        created_at TIMESTAMP NOT NULL DEFAULT NOW()
+      )
+    `);
     console.log("Schema check complete.");
   } catch (err) {
     console.error("Schema check failed:", err);

@@ -1,5 +1,20 @@
 import { Router } from "express";
-import { db, assessmentQuestionsTable, patternsTable } from "@workspace/db";
+import { db, assessmentQuestionsTable, patternsTable, assessmentResultsTable } from "@workspace/db";
+import { desc, eq, inArray } from "drizzle-orm";
+import jwt from "jsonwebtoken";
+
+const JWT_SECRET = process.env.JWT_SECRET || "fearless-workplace-secret-2024";
+
+function getUserIdFromHeader(authHeader: string | undefined): number | null {
+  if (!authHeader?.startsWith("Bearer ")) return null;
+  try {
+    const token = authHeader.slice(7);
+    const payload = jwt.verify(token, JWT_SECRET) as { userId: number };
+    return payload.userId;
+  } catch {
+    return null;
+  }
+}
 
 const router = Router();
 
@@ -68,10 +83,67 @@ router.post("/submit", async (req, res) => {
       };
     });
 
+    const userId = getUserIdFromHeader(req.headers.authorization);
+    if (userId && topIds.length > 0) {
+      await db.insert(assessmentResultsTable).values({
+        userId,
+        topPatternIds: topIds,
+        totalMatched,
+      });
+    }
+
     return res.json({ topPatterns, scores, totalMatched });
   } catch (err) {
     console.error("Submit assessment error:", err);
     return res.status(500).json({ error: "Failed to submit assessment" });
+  }
+});
+
+router.get("/my-results", async (req, res) => {
+  try {
+    const userId = getUserIdFromHeader(req.headers.authorization);
+    if (!userId) {
+      return res.status(401).json({ error: "Unauthorized" });
+    }
+
+    const savedResults = await db
+      .select()
+      .from(assessmentResultsTable)
+      .where(eq(assessmentResultsTable.userId, userId))
+      .orderBy(desc(assessmentResultsTable.createdAt))
+      .limit(5);
+
+    if (savedResults.length === 0) {
+      return res.json([]);
+    }
+
+    const allPatternIds = [...new Set(savedResults.flatMap(r => r.topPatternIds as number[]))];
+
+    const patterns = allPatternIds.length > 0
+      ? await db.select({
+          id: patternsTable.id,
+          name: patternsTable.name,
+          slug: patternsTable.slug,
+          bucket: patternsTable.bucket,
+          whatItIs: patternsTable.whatItIs,
+        }).from(patternsTable).where(inArray(patternsTable.id, allPatternIds))
+      : [];
+
+    const patternMap = new Map(patterns.map(p => [p.id, p]));
+
+    const results = savedResults.map(r => ({
+      id: r.id,
+      totalMatched: r.totalMatched,
+      createdAt: r.createdAt,
+      topPatterns: (r.topPatternIds as number[])
+        .map((id: number) => patternMap.get(id))
+        .filter(Boolean) as Array<{ id: number; name: string; slug: string; bucket: string; whatItIs: string }>,
+    }));
+
+    return res.json(results);
+  } catch (err) {
+    console.error("Get my results error:", err);
+    return res.status(500).json({ error: "Failed to get results" });
   }
 });
 

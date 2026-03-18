@@ -3,11 +3,13 @@ import { useGetAssessmentQuestions, useSubmitAssessment, type AssessmentAnswerVa
 import { Button } from "@/components/ui/button";
 import { motion, AnimatePresence } from "framer-motion";
 import { PatternCard } from "@/components/PatternCard";
-import { Loader2, ArrowLeft, RotateCcw } from "lucide-react";
+import { Loader2, ArrowLeft, RotateCcw, BookmarkCheck } from "lucide-react";
 import { Link } from "wouter";
+import { useAuth } from "@/contexts/AuthContext";
 import { track } from "@/lib/track";
 
 export default function AssessmentPage() {
+  const { user } = useAuth();
   const { data: questions, isLoading: isLoadingQuestions } = useGetAssessmentQuestions();
   const { mutate: submit, isPending: isSubmitting, data: results } = useSubmitAssessment();
   
@@ -82,10 +84,23 @@ export default function AssessmentPage() {
           </div>
         )}
 
-        <div className="flex justify-center pt-8 gap-4">
+        {user && results && results.topPatterns.length > 0 && (
+          <div className="flex items-center justify-center gap-2 text-sm text-muted-foreground bg-white/5 border border-white/10 rounded-2xl py-3 px-5">
+            <BookmarkCheck className="w-4 h-4 text-primary flex-shrink-0" />
+            Results saved to your profile.{" "}
+            <Link href="/my-results" className="text-primary underline underline-offset-4 hover:text-primary/80">
+              View all past results
+            </Link>
+          </div>
+        )}
+
+        <div className="flex justify-center pt-4 gap-4 flex-wrap">
           <Button variant="outline" onClick={() => { setAnswers({}); setCurrentIndex(0); }}>
             <RotateCcw className="w-4 h-4 mr-2" /> Retake Assessment
           </Button>
+          <Link href="/my-results">
+            <Button variant="outline">My Saved Results</Button>
+          </Link>
           <Link href="/library">
             <Button>Browse Full Library</Button>
           </Link>

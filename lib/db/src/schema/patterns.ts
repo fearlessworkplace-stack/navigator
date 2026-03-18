@@ -39,6 +39,16 @@ export const assessmentQuestionsTable = pgTable("assessment_questions", {
   patternIds: jsonb("pattern_ids").notNull().$type<number[]>(),
 });
 
+export const assessmentResultsTable = pgTable("assessment_results", {
+  id: serial("id").primaryKey(),
+  userId: integer("user_id").notNull(),
+  topPatternIds: jsonb("top_pattern_ids").notNull().$type<number[]>(),
+  totalMatched: integer("total_matched").notNull(),
+  createdAt: timestamp("created_at").notNull().defaultNow(),
+});
+
+export type AssessmentResult = typeof assessmentResultsTable.$inferSelect;
+
 export const eventsTable = pgTable("events", {
   id: serial("id").primaryKey(),
   eventType: text("event_type").notNull(),
