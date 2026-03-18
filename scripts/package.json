@@ -9,6 +9,8 @@
     "create-test-user": "tsx ./src/create-test-user.ts",
     "seed-full": "tsx ./src/seed-full.ts",
     "update-assessment": "tsx ./src/update-assessment.ts",
+    "fix-em-dashes": "tsx ./src/fix-em-dashes.ts",
+    "fix-punctuation": "tsx ./src/fix-punctuation.ts",
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {

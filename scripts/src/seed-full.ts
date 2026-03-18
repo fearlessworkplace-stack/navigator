@@ -80,7 +80,7 @@ const rawPatterns = [
   { keyword: "unclear roles", bucket: "Chaos and Disorganization", signs: "Overlapping ownership; confusion about who is responsible; then blame when the confusion produces failure", c1: "Commitment avoidance", c2: "Role dumping", primaryTactic: "Work intake standard", backupTactic: "Scope boundary statement", script: "Before I proceed, who owns the final decision and what is my responsibility?" },
   { keyword: "unowned reversals", bucket: "Chaos and Disorganization", signs: "Direction reverses without acknowledgment; no record; the same ground covered repeatedly; churn is the constant", c1: "Narrative ownership", c2: "Commitment avoidance", primaryTactic: "Change log", backupTactic: "Decision capture", script: "Noted. We are changing from X to Y as of today. I will update timeline and risks." },
   { keyword: "context starvation", bucket: "Chaos and Disorganization", signs: "Given tasks with missing information; judged on outcomes without the context needed to achieve them", c1: "Information control", c2: "Blame offloading", primaryTactic: "Work intake standard", backupTactic: "Time box and checkpoint", script: "I can start with what I have and send a checkpoint, but I need X and Y to finalize." },
-  { keyword: "no-win delegation", bucket: "Chaos and Disorganization", signs: "Delegated work without authority; blamed either way — for acting or for not acting; the setup guarantees failure", c1: "Blame offloading", c2: "Authority protection", primaryTactic: "Written approval request", backupTactic: "Decision capture", script: "To proceed safely, I need approval on the approach in writing before I execute." },
+  { keyword: "no-win delegation", bucket: "Chaos and Disorganization", signs: "Delegated work without authority; blamed either way, whether for acting or not acting; the setup guarantees failure", c1: "Blame offloading", c2: "Authority protection", primaryTactic: "Written approval request", backupTactic: "Decision capture", script: "To proceed safely, I need approval on the approach in writing before I execute." },
   { keyword: "pressure to bend rules", bucket: "Risk Offloading and Ethics", signs: "Asked to shortcut policy; told 'just do it'; compliance is framed as obstruction; risk transferred to you", c1: "Risk offloading", c2: "Rule selectivity", primaryTactic: "Risk framing with options", backupTactic: "Confirm directive in writing", script: "I can do option 1 which complies and takes two days, or option 2 which is faster but increases risk. Which do you prefer?" },
   { keyword: "do it anyway", bucket: "Risk Offloading and Ethics", signs: "Told to proceed despite known risk; safeguards dismissed; go forward regardless of consequence", c1: "Predictability over truth", c2: "Risk offloading", primaryTactic: "Confirm directive in writing", backupTactic: "Minimum viable compliance", script: "To confirm, you want X even though Y risk exists. I recommend safeguard Z." },
   { keyword: "engineered deniability", bucket: "Risk Offloading and Ethics", signs: "Asked to keep it verbal; told do not write it down; decisions made in ways that leave no trace pointing back to them", c1: "Trace avoidance", c2: "Risk offloading", primaryTactic: "Confirm directive in writing", backupTactic: "Artifact collection", script: "I will summarize the decision in writing so delivery and risk are clear." },
@@ -92,15 +92,18 @@ const rawPatterns = [
 ];
 
 function buildWhatItIs(keyword: string, bucket: string, signs: string): string {
-  return `${toTitleCase(keyword)} is a pattern that falls within the ${bucket} cluster of difficult workplace behaviors. It becomes visible when ${signs.toLowerCase()}. People experiencing this pattern often find it hard to name precisely because it occurs gradually or is wrapped in professional-sounding language. Understanding it as a pattern — rather than a one-off incident — is the first step to responding effectively.`;
+  return `${toTitleCase(keyword)} is a pattern that falls within the ${bucket} cluster of difficult workplace behaviors. It becomes visible when ${signs.toLowerCase()}. People experiencing this pattern often find it hard to name precisely because it occurs gradually or is wrapped in professional-sounding language. Understanding it as a pattern (rather than a one-off incident) is the first step to responding effectively.`;
 }
 
 function buildWhatItLooksLike(signs: string): string[] {
-  return signs.split(";").map(s => s.trim()).filter(Boolean).map(s => s.charAt(0).toUpperCase() + s.slice(1));
+  return signs.split(";").map(s => s.trim()).filter(Boolean).map(s => {
+    const capitalized = s.charAt(0).toUpperCase() + s.slice(1);
+    return capitalized.endsWith(".") ? capitalized : capitalized + ".";
+  });
 }
 
 function buildWhyTheyDoIt(c1: string, c2: string, keyword: string): string {
-  return `The underlying drivers for this behavior are usually ${c1.toLowerCase()} and ${c2.toLowerCase()}. Most people who engage in ${keyword} are not consciously planning harm — the behavior often feels justified or even necessary from their perspective. It may stem from anxiety, past experience, a need for control, or a work culture that rewards the behavior indirectly. Understanding the driver does not excuse the impact, but it helps you choose a response that is likely to work rather than escalate.`;
+  return `The underlying drivers for this behavior are usually ${c1.toLowerCase()} and ${c2.toLowerCase()}. Most people who engage in ${keyword} are not consciously planning harm; the behavior often feels justified or even necessary from their perspective. It may stem from anxiety, past experience, a need for control, or a work culture that rewards the behavior indirectly. Understanding the driver does not excuse the impact, but it helps you choose a response that is likely to work rather than escalate.`;
 }
 
 function buildPrimaryTacticDescription(tactic: string, keyword: string): string {
@@ -117,7 +120,7 @@ function buildPrimaryTacticDescription(tactic: string, keyword: string): string 
     "Option set": "Present two or three concrete options rather than asking open-ended questions. This makes it easier for an indecisive or avoidant person to respond. You control the frame; they choose within it.",
     "Face-saving exit": "Offer a path for the other person to change their position without having to admit they were wrong. Frame the shift as a response to new information or a changed context rather than an error.",
     "Yes-if framing": "Convert a flat disagreement into a conditional agreement. Instead of pushing back, show what you would need in order to say yes. This keeps the conversation productive.",
-    "Tactical deference": "Acknowledge the other person's authority or position strategically while still advancing your actual need. Deference used intentionally is not submission — it creates space to get what you need.",
+    "Tactical deference": "Acknowledge the other person's authority or position strategically while still advancing your actual need. Deference used intentionally is not submission; it creates space to get what you need.",
     "Risk framing with options": "When raising a problem, always pair it with a risk statement and two options. Never surface a problem alone. This reframes you as a problem-solver rather than a critic.",
     "Meeting notes with decisions": "Send meeting notes immediately after any conversation where a decision was made. Notes should name the decision, the owner, and the date. Distribute to all relevant parties.",
     "Reposition and recap": "After someone misrepresents your work or contribution, restate the accurate version factually and without accusation. Do this in writing where possible.",
@@ -156,7 +159,7 @@ function buildPrimaryTacticDescription(tactic: string, keyword: string): string 
     "Ask for written standard": "Request the applicable standard in writing so it can be applied consistently and compared against how it is actually enforced.",
     "Private boundary": "Set a limit in a private conversation rather than in a group setting. Keep the tone professional and specific.",
     "Decision log": "Maintain a shared log of decisions with owners and dates. Distribute to relevant parties after every decision is made.",
-    "Written trace": "Create a written record of the interaction — a summary of what was said, what was decided, and what the next step is. Send it the same day.",
+    "Written trace": "Create a written record of the interaction: a summary of what was said, what was decided, and what the next step is. Send it the same day.",
   };
   return tactics[tactic] || `The ${tactic.toLowerCase()} approach creates a clear, documented record of your work and expectations, making it harder for the behavior to continue without consequence.`;
 }
@@ -166,17 +169,17 @@ function buildBackupTacticDescription(tactic: string): string {
 }
 
 function buildWatchFor(keyword: string, bucket: string): string {
-  return `Watch for escalation if you begin naming the behavior or setting limits. Some patterns intensify when challenged — ${keyword} may become more frequent, more targeted, or shift into a different form. If the pattern persists despite your responses, or if you notice it affecting your formal record (performance reviews, project assignments, public perception), that is a signal to begin documenting more systematically and to consider whether escalation or HR involvement is appropriate. Note whether the pattern is isolated to you or affects others on the team — group patterns carry more weight in formal processes.`;
+  return `Watch for escalation if you begin naming the behavior or setting limits. Some patterns intensify when challenged; ${keyword} may become more frequent, more targeted, or shift into a different form. If the pattern persists despite your responses, or if you notice it affecting your formal record (performance reviews, project assignments, public perception), that is a signal to begin documenting more systematically and to consider whether escalation or HR involvement is appropriate. Note whether the pattern is isolated to you or affects others on the team, as group patterns carry more weight in formal processes.`;
 }
 
 function buildDocumentationTips(): string[] {
   return [
-    "Log each incident with date, time, people present, and exact words used where possible",
-    "Save relevant emails, messages, and documents with their original timestamps",
-    "Note the business impact: delayed delivery, rework, missed information, or reputational effect",
-    "Track patterns over time — frequency, context, and whether they intensify after specific events",
-    "Keep documentation in a personal file outside work systems where possible",
-    "Write entries in plain, factual language as though describing events to someone not present",
+    "Log each incident with date, time, people present, and exact words used where possible.",
+    "Save relevant emails, messages, and documents with their original timestamps.",
+    "Note the business impact: delayed delivery, rework, missed information, or reputational effect.",
+    "Track patterns over time: frequency, context, and whether they intensify after specific events.",
+    "Keep documentation in a personal file outside work systems where possible.",
+    "Write entries in plain, factual language as though describing events to someone not present.",
   ];
 }
 
