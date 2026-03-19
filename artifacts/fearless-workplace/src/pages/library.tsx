@@ -1,10 +1,9 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { useGetPatterns, useGetSymptoms } from "@workspace/api-client-react";
 import { Input } from "@/components/ui/input";
 import { PatternCard } from "@/components/PatternCard";
 import { Search, List, Loader2, X } from "lucide-react";
 import { Link } from "wouter";
-import { track } from "@/lib/track";
 
 export default function LibraryPage() {
   const [search, setSearch] = useState("");
@@ -25,18 +24,6 @@ export default function LibraryPage() {
   function clearFilter() {
     setActiveFilter(null);
   }
-
-  useEffect(() => {
-    if (search.trim().length < 3) return;
-    const timer = setTimeout(() => {
-      const lower = search.toLowerCase();
-      const resultCount = (allPatterns ?? []).filter(p =>
-        p.name.toLowerCase().includes(lower) || p.bucket.toLowerCase().includes(lower)
-      ).length;
-      track({ type: "search", metadata: { query: search.trim(), resultCount } });
-    }, 1500);
-    return () => clearTimeout(timer);
-  }, [search, allPatterns]);
 
   let visiblePatterns = allPatterns ?? [];
 

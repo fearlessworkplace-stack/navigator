@@ -26,7 +26,6 @@ export function Layout({ children }: { children: React.ReactNode }) {
     { label: "Assessment", href: "/assessment" },
     { label: "My Results", href: "/my-results" },
     { label: "A-Z Index", href: "/az-index" },
-    { label: "Analytics", href: "/analytics" },
   ];
 
   return (
