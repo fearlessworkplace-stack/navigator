@@ -30,9 +30,9 @@ router.post("/create-checkout", async (req, res) => {
             currency: "usd",
             product_data: {
               name: "Fearless Workplace Pattern Library",
-              description: "Lifetime access to all 80 workplace behavior patterns, assessment tool, and tactics library.",
+              description: "Lifetime access to all 95 documented workplace behavior patterns, the 24-question assessment tool, and the full tactics library.",
             },
-            unit_amount: 4700,
+            unit_amount: 1100,
           },
           quantity: 1,
         },

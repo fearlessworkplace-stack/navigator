@@ -21,17 +21,20 @@ router.post("/register", async (req, res) => {
 
     const stripeKey = process.env.STRIPE_SECRET_KEY;
 
-    // If Stripe is configured, verify payment session
-    if (stripeKey && sessionId) {
+    // When Stripe is configured, payment is required
+    if (stripeKey) {
+      if (!sessionId) {
+        return res.status(400).json({ error: "Payment required. Please purchase access first." });
+      }
       const stripe = new Stripe(stripeKey);
       let session: Stripe.Checkout.Session;
       try {
         session = await stripe.checkout.sessions.retrieve(sessionId);
       } catch {
-        return res.status(400).json({ error: "Invalid session ID" });
+        return res.status(400).json({ error: "Invalid payment session. Please try again." });
       }
       if (session.payment_status !== "paid") {
-        return res.status(400).json({ error: "Payment not completed" });
+        return res.status(400).json({ error: "Payment not completed." });
       }
     }
 

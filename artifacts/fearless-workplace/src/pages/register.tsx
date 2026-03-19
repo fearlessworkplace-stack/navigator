@@ -21,6 +21,10 @@ export default function RegisterPage() {
     return <Redirect to="/dashboard" />;
   }
 
+  // Direct registration is no longer available — users must pay first.
+  // Redirect to home where they can purchase access.
+  return <Redirect to="/" />;
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setError("");

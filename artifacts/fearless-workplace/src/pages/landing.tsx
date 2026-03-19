@@ -1,15 +1,36 @@
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, CheckCircle2 } from "lucide-react";
+import { ArrowRight, CheckCircle2, Loader2, Lock } from "lucide-react";
 import { motion } from "framer-motion";
 import { useAuth } from "@/contexts/AuthContext";
 import { Redirect, Link } from "wouter";
 
 export default function LandingPage() {
   const { isAuthenticated } = useAuth();
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState("");
 
   if (isAuthenticated) {
     return <Redirect to="/dashboard" />;
   }
+
+  const handleCheckout = async () => {
+    setIsLoading(true);
+    setError("");
+    try {
+      const res = await fetch("/api/payments/create-checkout", { method: "POST" });
+      const data = await res.json();
+      if (data.url) {
+        window.location.href = data.url;
+      } else {
+        setError("Could not start checkout. Please try again.");
+        setIsLoading(false);
+      }
+    } catch {
+      setError("Could not start checkout. Please try again.");
+      setIsLoading(false);
+    }
+  };
 
   return (
     <div className="flex flex-col items-center justify-center min-h-[80vh] text-center px-4">
@@ -31,17 +52,45 @@ export default function LandingPage() {
           A comprehensive behavior library and assessment tool designed to help you identify, document, and gracefully handle difficult workplace behaviors before they drain you.
         </p>
 
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-8">
-          <Link href="/register">
-            <Button size="lg" className="w-full sm:w-auto h-14 px-8 text-base">
-              Get Free Access <ArrowRight className="ml-2 w-5 h-5" />
-            </Button>
-          </Link>
+        <div className="flex flex-col items-center gap-3 pt-8">
+          <div className="flex items-center gap-2 text-3xl font-display font-bold text-foreground">
+            $11
+            <span className="text-base font-normal text-muted-foreground">one-time · lifetime access</span>
+          </div>
+
+          <Button
+            size="lg"
+            className="w-full sm:w-auto h-14 px-10 text-base"
+            onClick={handleCheckout}
+            disabled={isLoading}
+          >
+            {isLoading ? (
+              <><Loader2 className="mr-2 w-5 h-5 animate-spin" /> Redirecting to checkout…</>
+            ) : (
+              <>Get Access <ArrowRight className="ml-2 w-5 h-5" /></>
+            )}
+          </Button>
+
+          {error && (
+            <p className="text-sm text-destructive">{error}</p>
+          )}
+
+          <div className="flex items-center gap-1.5 text-xs text-muted-foreground mt-1">
+            <Lock className="w-3 h-3" />
+            Secure payment via Stripe
+          </div>
+
+          <p className="text-xs text-muted-foreground mt-2">
+            Already have an account?{" "}
+            <Link href="/login" className="text-white/70 hover:text-white underline underline-offset-4">
+              Log in
+            </Link>
+          </p>
         </div>
 
-        <div className="pt-16 grid grid-cols-1 sm:grid-cols-3 gap-6 text-left max-w-4xl mx-auto">
+        <div className="pt-12 grid grid-cols-1 sm:grid-cols-3 gap-6 text-left max-w-4xl mx-auto">
           {[
-            "95 Behaviors documented",
+            "95 behaviors documented",
             "Actionable scripts & tactics",
             "24-question diagnostic assessment"
           ].map((feature, i) => (
