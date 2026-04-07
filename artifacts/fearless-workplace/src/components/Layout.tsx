@@ -13,11 +13,10 @@ export function Layout({ children }: { children: React.ReactNode }) {
   const { mutate: doLogout } = useLogoutUser();
 
   const handleLogout = () => {
-    doLogout(undefined, {
-      onSuccess: () => {
-        logout();
-      }
-    });
+    // Always clear session locally — don't wait for API (Instagram browser can block it)
+    logout();
+    // Also fire the API call in the background, but don't depend on it
+    doLogout(undefined, {});
   };
 
   const navItems = [

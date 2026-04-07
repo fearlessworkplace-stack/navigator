@@ -39,7 +39,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const logout = () => {
     localStorage.removeItem("fearless_token");
     setToken(null);
-    setLocation("/login");
+    // Hard redirect works reliably in Instagram's in-app browser
+    // whereas client-side routing can silently fail
+    window.location.href = "/login";
   };
 
   return (
