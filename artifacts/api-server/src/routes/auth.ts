@@ -14,27 +14,39 @@ function createToken(userId: number) {
 
 router.post("/register", async (req, res) => {
   try {
-    const { email, password, name, sessionId } = req.body;
+    const { email, password, name, sessionId, promoCode } = req.body;
     if (!email || !password || !name) {
       return res.status(400).json({ error: "All fields required" });
     }
 
     const stripeKey = process.env.STRIPE_SECRET_KEY;
 
-    // When Stripe is configured, payment is required
+    // When Stripe is configured, payment is required via Stripe OR a valid promo code
     if (stripeKey) {
-      if (!sessionId) {
-        return res.status(400).json({ error: "Payment required. Please purchase access first." });
-      }
-      const stripe = new Stripe(stripeKey);
-      let session: Stripe.Checkout.Session;
-      try {
-        session = await stripe.checkout.sessions.retrieve(sessionId);
-      } catch {
-        return res.status(400).json({ error: "Invalid payment session. Please try again." });
-      }
-      if (session.payment_status !== "paid") {
-        return res.status(400).json({ error: "Payment not completed." });
+      // Check promo code first
+      if (promoCode) {
+        const validCodes = (process.env.PROMO_CODES || "")
+          .split(",")
+          .map(c => c.trim().toUpperCase())
+          .filter(Boolean);
+        if (!validCodes.includes(promoCode.trim().toUpperCase())) {
+          return res.status(400).json({ error: "Invalid access code. Please check and try again." });
+        }
+        // Promo code is valid — skip Stripe verification
+      } else if (sessionId) {
+        // Verify Stripe payment
+        const stripe = new Stripe(stripeKey);
+        let session: Stripe.Checkout.Session;
+        try {
+          session = await stripe.checkout.sessions.retrieve(sessionId);
+        } catch {
+          return res.status(400).json({ error: "Invalid payment session. Please try again." });
+        }
+        if (session.payment_status !== "paid") {
+          return res.status(400).json({ error: "Payment not completed." });
+        }
+      } else {
+        return res.status(400).json({ error: "Payment or access code required." });
       }
     }
 

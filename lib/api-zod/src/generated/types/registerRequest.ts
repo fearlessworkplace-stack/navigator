@@ -11,5 +11,7 @@ export interface RegisterRequest {
   password: string;
   name: string;
   /** Stripe session ID to verify payment */
-  sessionId: string;
+  sessionId?: string;
+  /** Access code for non-Stripe payments */
+  promoCode?: string;
 }

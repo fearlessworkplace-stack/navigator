@@ -21,7 +21,14 @@ export const RegisterUserBody = zod.object({
   email: zod.string().email(),
   password: zod.string(),
   name: zod.string(),
-  sessionId: zod.string().describe("Stripe session ID to verify payment"),
+  sessionId: zod
+    .string()
+    .optional()
+    .describe("Stripe session ID to verify payment"),
+  promoCode: zod
+    .string()
+    .optional()
+    .describe("Access code for non-Stripe payments"),
 });
 
 export const RegisterUserResponse = zod.object({

@@ -1,14 +1,18 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, CheckCircle2, Loader2, Lock } from "lucide-react";
+import { Input } from "@/components/ui/input";
+import { ArrowRight, CheckCircle2, Loader2, Lock, KeyRound } from "lucide-react";
 import { motion } from "framer-motion";
 import { useAuth } from "@/contexts/AuthContext";
-import { Redirect, Link } from "wouter";
+import { Redirect, Link, useLocation } from "wouter";
 
 export default function LandingPage() {
   const { isAuthenticated } = useAuth();
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState("");
+  const [showPromo, setShowPromo] = useState(false);
+  const [promoInput, setPromoInput] = useState("");
+  const [, setLocation] = useLocation();
 
   if (isAuthenticated) {
     return <Redirect to="/dashboard" />;
@@ -30,6 +34,13 @@ export default function LandingPage() {
       setError("Could not start checkout. Please try again.");
       setIsLoading(false);
     }
+  };
+
+  const handlePromoSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const code = promoInput.trim();
+    if (!code) return;
+    setLocation(`/payment-success?promo_code=${encodeURIComponent(code)}`);
   };
 
   return (
@@ -78,6 +89,46 @@ export default function LandingPage() {
           <div className="flex items-center gap-1.5 text-xs text-muted-foreground mt-1">
             <Lock className="w-3 h-3" />
             Secure payment via Stripe
+          </div>
+
+          <div className="pt-2">
+            {!showPromo ? (
+              <button
+                type="button"
+                onClick={() => setShowPromo(true)}
+                className="text-xs text-muted-foreground hover:text-foreground underline underline-offset-4 transition-colors"
+              >
+                Have an access code?
+              </button>
+            ) : (
+              <motion.form
+                initial={{ opacity: 0, y: -8 }}
+                animate={{ opacity: 1, y: 0 }}
+                onSubmit={handlePromoSubmit}
+                className="flex items-center gap-2 mt-1"
+              >
+                <div className="relative">
+                  <KeyRound className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted-foreground" />
+                  <Input
+                    placeholder="Enter access code"
+                    value={promoInput}
+                    onChange={e => setPromoInput(e.target.value)}
+                    className="pl-8 h-9 text-sm w-52 bg-background/50"
+                    autoFocus
+                  />
+                </div>
+                <Button type="submit" size="sm" className="h-9">
+                  Apply
+                </Button>
+                <button
+                  type="button"
+                  onClick={() => { setShowPromo(false); setPromoInput(""); }}
+                  className="text-xs text-muted-foreground hover:text-foreground transition-colors"
+                >
+                  Cancel
+                </button>
+              </motion.form>
+            )}
           </div>
 
           <p className="text-xs text-muted-foreground mt-2">

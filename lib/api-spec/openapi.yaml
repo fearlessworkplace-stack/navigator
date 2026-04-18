@@ -354,11 +354,13 @@ components:
         sessionId:
           type: string
           description: Stripe session ID to verify payment
+        promoCode:
+          type: string
+          description: Access code for non-Stripe payments
       required:
         - email
         - password
         - name
-        - sessionId
 
     LoginRequest:
       type: object

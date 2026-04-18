@@ -6,7 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useLocation } from "wouter";
 import { motion } from "framer-motion";
-import { CheckCircle2 } from "lucide-react";
+import { CheckCircle2, KeyRound } from "lucide-react";
 
 export default function PaymentSuccessPage() {
   const [name, setName] = useState("");
@@ -14,6 +14,7 @@ export default function PaymentSuccessPage() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [sessionId, setSessionId] = useState<string | null>(null);
+  const [promoCode, setPromoCode] = useState<string | null>(null);
   
   const { login } = useAuth();
   const [, setLocation] = useLocation();
@@ -22,18 +23,28 @@ export default function PaymentSuccessPage() {
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const sid = params.get("session_id");
+    const code = params.get("promo_code");
     if (sid) setSessionId(sid);
+    if (code) setPromoCode(code);
   }, []);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!sessionId) {
-      setError("Missing payment session ID. Please contact support.");
+    if (!sessionId && !promoCode) {
+      setError("Missing payment verification. Please contact support.");
       return;
     }
 
     setError("");
-    register({ data: { name, email, password, sessionId } }, {
+    register({
+      data: {
+        name,
+        email,
+        password,
+        ...(sessionId ? { sessionId } : {}),
+        ...(promoCode ? { promoCode } : {}),
+      }
+    }, {
       onSuccess: (data) => {
         login(data.token);
         setLocation("/dashboard");
@@ -44,10 +55,12 @@ export default function PaymentSuccessPage() {
     });
   };
 
-  if (!sessionId) {
+  const isPromo = !!promoCode && !sessionId;
+
+  if (!sessionId && !promoCode) {
     return (
       <div className="flex items-center justify-center min-h-[60vh] text-center">
-        <p className="text-muted-foreground">Invalid payment link. No session ID found.</p>
+        <p className="text-muted-foreground">Invalid access link. No session or code found.</p>
       </div>
     );
   }
@@ -61,10 +74,12 @@ export default function PaymentSuccessPage() {
       >
         <div className="text-center mb-8">
           <div className="inline-flex justify-center items-center w-12 h-12 rounded-full bg-primary/10 text-primary mb-4">
-            <CheckCircle2 className="w-6 h-6" />
+            {isPromo ? <KeyRound className="w-6 h-6" /> : <CheckCircle2 className="w-6 h-6" />}
           </div>
-          <h1 className="text-2xl font-display font-semibold mb-2">Payment Successful!</h1>
-          <p className="text-muted-foreground text-sm">Create your account to access the library.</p>
+          <h1 className="text-2xl font-display font-semibold mb-2">
+            {isPromo ? "Access Code Accepted" : "Payment Successful!"}
+          </h1>
+          <p className="text-muted-foreground text-sm">Create your account to access the Navigator.</p>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4">
