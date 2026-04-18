@@ -286,7 +286,7 @@ export default function PsiAssessmentPage() {
   return (
     <div className="max-w-xl mx-auto py-8">
       <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} className="mb-8">
-        <h1 className="text-3xl font-display font-bold mb-2">Skills Self-Check</h1>
+        <h1 className="text-3xl font-display font-bold mb-2">Political Skills Assessment</h1>
         <p className="text-muted-foreground">
           Rate yourself honestly on each statement. There are no right or wrong answers — 18 questions, about 3 minutes.
         </p>
