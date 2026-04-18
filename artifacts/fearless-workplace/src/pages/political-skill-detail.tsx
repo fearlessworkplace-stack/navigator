@@ -56,7 +56,7 @@ export default function PoliticalSkillDetailPage() {
 
         {/* The Gap */}
         <section className="bg-card p-6 md:p-8 rounded-3xl border border-destructive/30 shadow-sm">
-          <h2 className="text-xl font-display font-semibold mb-4 flex items-center gap-2 text-destructive">
+          <h2 className="text-xl font-display font-semibold mb-4 flex items-center gap-2 text-rose-900">
             <AlertCircle className="w-5 h-5" /> The Gap This Fills
           </h2>
           <p className="italic text-slate-600">"{skill.gapIndicator}"</p>
