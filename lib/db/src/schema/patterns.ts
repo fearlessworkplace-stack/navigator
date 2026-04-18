@@ -86,3 +86,17 @@ export const promoCodesTable = pgTable("promo_codes", {
   usedAt: timestamp("used_at"),
   usedByEmail: text("used_by_email"),
 });
+
+export const psiResultsTable = pgTable("psi_results", {
+  id: serial("id").primaryKey(),
+  userId: integer("user_id").notNull(),
+  networkingScore: text("networking_score").notNull(),
+  interpersonalScore: text("interpersonal_score").notNull(),
+  socialAcutenessScore: text("social_acuteness_score").notNull(),
+  apparentSincerityScore: text("apparent_sincerity_score").notNull(),
+  overallScore: text("overall_score").notNull(),
+  answers: jsonb("answers").notNull().$type<Record<string, number>>(),
+  createdAt: timestamp("created_at").notNull().defaultNow(),
+});
+
+export type PsiResult = typeof psiResultsTable.$inferSelect;

@@ -65,7 +65,7 @@ export default function RegisterPage() {
               required
               value={name}
               onChange={e => setName(e.target.value)}
-              className="bg-background/50"
+              className="bg-secondary/40 text-card-foreground"
               placeholder="Jane Smith"
             />
           </div>
@@ -78,7 +78,7 @@ export default function RegisterPage() {
               required
               value={email}
               onChange={e => setEmail(e.target.value)}
-              className="bg-background/50"
+              className="bg-secondary/40 text-card-foreground"
               placeholder="jane@example.com"
             />
           </div>
@@ -92,7 +92,7 @@ export default function RegisterPage() {
               minLength={8}
               value={password}
               onChange={e => setPassword(e.target.value)}
-              className="bg-background/50"
+              className="bg-secondary/40 text-card-foreground"
               placeholder="At least 8 characters"
             />
           </div>

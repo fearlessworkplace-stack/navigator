@@ -98,18 +98,34 @@ Utility scripts package. Each script is a `.ts` file in `src/` with a correspond
 ## Fearless Workplace App
 
 ### Database Tables
-- `patterns` — 95 workplace behavior patterns
-- `symptoms` — 20 symptom descriptions mapped to pattern IDs
-- `assessment_questions` — 24 assessment questions mapped to pattern IDs
+- `patterns` — 137 workplace behavior patterns (7 buckets)
+- `symptoms` — symptom descriptions mapped to pattern IDs
+- `assessment_questions` — 32 assessment questions across 4 batches, covering all 137 patterns
 - `users` — registered users (JWT auth, hasPaid flag)
 - `events` — usage analytics events (pattern_view, search, assessment_start, assessment_complete)
+- `political_skills` — 33 political skills across 4 Ferris dimensions
+- `psi_results` — PSI assessment results per user (networking, interpersonal, astuteness, sincerity scores)
+- `assessment_results` — saved workplace behavior assessment results per user
+
+### Pages & Routes
+- `/` — Landing page (public)
+- `/login`, `/register` — Auth pages
+- `/dashboard` — Home with 4 action cards (Assessment, Library, Skill Builder, PSI Assessment)
+- `/library` — Searchable pattern library (137 behaviors, filter by symptom)
+- `/library/pattern/:slug` — Pattern detail with tactics + scripts
+- `/az-index` — A-Z alphabetical index
+- `/assessment` — 32-question batched assessment
+- `/my-results` — Saved assessment results
+- `/skill-builder` — 33 political skills browser (filtered by 4 Ferris dimensions)
+- `/skill-builder/:slug` — Individual skill detail
+- `/psi-assessment` — Political Skills Inventory (18 self-rating questions, 4 dimensions)
 
 ### Production Startup (api-server/src/seed.ts + index.ts)
 On startup, the server automatically:
-1. Runs `ensureSchema()` — creates the `events` table if it doesn't exist (idempotent)
-2. Runs `seedIfEmpty()` — inserts all 95 patterns, 20 symptoms, 24 questions if DB is empty
+1. Runs `ensureSchema()` — creates all tables if they don't exist (idempotent)
+2. Runs `seedIfEmpty()` — inserts all 137 patterns, symptoms, 32 questions, 33 political skills if DB is empty
 
-Seed data is bundled into `dist/index.cjs` (1.7MB) from `src/seed-data.json`.
+Seed data is bundled into `dist/index.cjs` from `src/seed-data.json`.
 
 ### Analytics
 - `POST /api/analytics/event` — fire-and-forget event logging (no auth required)

@@ -51,6 +51,20 @@ export async function ensureSchema(): Promise<void> {
         created_at TIMESTAMP NOT NULL DEFAULT NOW()
       )
     `);
+    // Create psi_results table
+    await db.execute(sql`
+      CREATE TABLE IF NOT EXISTS psi_results (
+        id SERIAL PRIMARY KEY,
+        user_id INTEGER NOT NULL,
+        networking_score TEXT NOT NULL,
+        interpersonal_score TEXT NOT NULL,
+        social_acuteness_score TEXT NOT NULL,
+        apparent_sincerity_score TEXT NOT NULL,
+        overall_score TEXT NOT NULL,
+        answers JSONB NOT NULL DEFAULT '{}'::jsonb,
+        created_at TIMESTAMP NOT NULL DEFAULT NOW()
+      )
+    `);
     console.log("Schema check complete.");
   } catch (err) {
     console.error("Schema check failed:", err);

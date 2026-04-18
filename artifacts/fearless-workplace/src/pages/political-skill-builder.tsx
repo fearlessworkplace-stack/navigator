@@ -88,12 +88,12 @@ export default function PoliticalSkillBuilderPage() {
           onClick={() => setActiveDimension(null)}
           className={`p-4 rounded-2xl border text-left transition-all ${
             !activeDimension
-              ? "bg-primary/20 border-primary/50 text-white"
-              : "bg-card border-white/5 text-muted-foreground hover:border-white/20"
+              ? "bg-primary/15 border-primary/40 text-slate-800"
+              : "bg-card border-border text-slate-600 hover:border-primary/30 hover:bg-slate-50"
           }`}
         >
           <div className="font-semibold text-sm">All Skills</div>
-          <div className="text-xs mt-1 opacity-70">{skills?.length || 0} skills</div>
+          <div className="text-xs mt-1 text-slate-500">{skills?.length || 0} skills</div>
         </button>
 
         {DIMENSIONS.map(dim => {
@@ -107,16 +107,16 @@ export default function PoliticalSkillBuilderPage() {
               onClick={() => setActiveDimension(isActive ? null : dim.key)}
               className={`p-4 rounded-2xl border text-left transition-all ${
                 isActive
-                  ? `bg-gradient-to-br ${dim.color} ${dim.border} text-white`
-                  : "bg-card border-white/5 text-muted-foreground hover:border-white/20"
+                  ? `bg-gradient-to-br ${dim.color} ${dim.border}`
+                  : "bg-card border-border text-slate-600 hover:border-primary/30 hover:bg-slate-50"
               }`}
             >
               <div className="flex items-center gap-2 mb-1">
-                <Icon className={`w-4 h-4 ${isActive ? dim.iconColor : "opacity-60"}`} />
-                <div className="font-semibold text-sm">{dim.label}</div>
+                <Icon className={`w-4 h-4 ${dim.iconColor}`} />
+                <div className={`font-semibold text-sm ${isActive ? "text-slate-800" : "text-slate-700"}`}>{dim.label}</div>
               </div>
-              <div className="text-xs opacity-70">{dim.description}</div>
-              <div className="text-xs mt-2 opacity-50">{count} skills</div>
+              <div className={`text-xs ${isActive ? "text-slate-600" : "text-slate-500"}`}>{dim.description}</div>
+              <div className={`text-xs mt-2 ${isActive ? "text-slate-500" : "text-slate-400"}`}>{count} skills</div>
             </button>
           );
         })}
@@ -133,23 +133,23 @@ export default function PoliticalSkillBuilderPage() {
               <Link
                 key={skill.id}
                 href={`/skill-builder/${skill.slug}`}
-                className="block bg-card border border-white/5 rounded-2xl p-5 hover:border-white/20 hover:bg-white/5 transition-all group"
+                className="block bg-card border border-border rounded-2xl p-5 shadow-sm hover:shadow-md hover:border-primary/30 transition-all group"
               >
                 <div className="flex items-start justify-between gap-4">
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2 mb-2">
-                      <span className={`text-xs font-medium px-2 py-0.5 rounded-full bg-white/5 ${dim?.iconColor || "text-primary"}`}>
+                      <span className={`text-xs font-medium px-2 py-0.5 rounded-full bg-secondary ${dim?.iconColor || "text-primary"} border border-border`}>
                         {skill.ferrisDimension}
                       </span>
                     </div>
-                    <h3 className="font-semibold text-white group-hover:text-primary transition-colors">
+                    <h3 className="font-semibold text-card-foreground group-hover:text-primary transition-colors">
                       {skill.skillName}
                     </h3>
-                    <p className="text-sm text-muted-foreground mt-1 line-clamp-2">
+                    <p className="text-sm text-slate-500 mt-1 line-clamp-2">
                       {skill.gapIndicator}
                     </p>
                   </div>
-                  <ChevronRight className="w-5 h-5 text-muted-foreground group-hover:text-primary shrink-0 mt-1 transition-colors" />
+                  <ChevronRight className="w-5 h-5 text-slate-400 group-hover:text-primary shrink-0 mt-1 transition-colors" />
                 </div>
               </Link>
             );

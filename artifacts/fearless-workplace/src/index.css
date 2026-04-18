@@ -8,29 +8,29 @@
   --color-background: hsl(195 47% 35%);
   --color-foreground: hsl(0 0% 98%);
   
-  --color-card: hsl(195 47% 40%);
-  --color-card-foreground: hsl(0 0% 98%);
+  --color-card: hsl(0 0% 98%);
+  --color-card-foreground: hsl(195 45% 14%);
   
-  --color-popover: hsl(195 47% 40%);
-  --color-popover-foreground: hsl(0 0% 98%);
+  --color-popover: hsl(0 0% 99%);
+  --color-popover-foreground: hsl(195 45% 14%);
   
   --color-primary: hsl(38 90% 58%);
   --color-primary-foreground: hsl(30 40% 10%);
   
-  --color-secondary: hsl(195 40% 44%);
-  --color-secondary-foreground: hsl(0 0% 98%);
+  --color-secondary: hsl(195 25% 90%);
+  --color-secondary-foreground: hsl(195 40% 20%);
   
   --color-muted: hsl(195 40% 44%);
   --color-muted-foreground: hsl(195 25% 85%);
   
-  --color-accent: hsl(195 45% 47%);
-  --color-accent-foreground: hsl(0 0% 98%);
+  --color-accent: hsl(195 30% 92%);
+  --color-accent-foreground: hsl(195 45% 20%);
   
   --color-destructive: hsl(15 90% 65%);
   --color-destructive-foreground: hsl(20 30% 10%);
   
-  --color-border: hsl(195 38% 46%);
-  --color-input: hsl(195 38% 46%);
+  --color-border: hsl(195 20% 84%);
+  --color-input: hsl(195 20% 88%);
   --color-ring: hsl(38 90% 58%);
 
   --radius-lg: 0.75rem;
@@ -55,11 +55,15 @@
   h1, h2, h3, h4, h5, h6 {
     @apply font-display tracking-tight;
   }
+
+  .bg-card {
+    color: var(--color-card-foreground);
+  }
 }
 
 @layer utilities {
   .glass-panel {
-    @apply bg-background/60 backdrop-blur-xl border border-white/[0.05] shadow-2xl;
+    @apply bg-background/90 backdrop-blur-xl border border-white/10 shadow-lg;
   }
   
   .text-gradient {

@@ -61,14 +61,14 @@ export default function LibraryPage() {
           <p className="text-muted-foreground">Search by keyword or filter by what you're experiencing.</p>
         </div>
 
-        <Link href="/az-index" className="inline-flex items-center text-sm font-medium text-white/80 hover:text-white bg-white/5 px-4 py-2 rounded-full border border-white/10 transition-colors">
+        <Link href="/az-index" className="inline-flex items-center text-sm font-medium text-white/90 hover:text-white bg-white/10 px-4 py-2 rounded-full border border-white/20 transition-colors">
           <List className="w-4 h-4 mr-2" />
           View A-Z Index
         </Link>
       </div>
 
       <div className="relative max-w-2xl">
-        <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
+        <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" />
         <Input
           type="text"
           placeholder="Search behaviors (e.g., Micromanagement, Gaslighting)..."
@@ -77,7 +77,7 @@ export default function LibraryPage() {
             setSearch(e.target.value);
             setActiveFilter(null);
           }}
-          className="h-14 pl-12 rounded-2xl bg-card border-white/10 text-lg shadow-sm"
+          className="h-14 pl-12 rounded-2xl bg-card border-border text-slate-800 placeholder:text-slate-400 text-lg shadow-sm"
         />
       </div>
 
@@ -91,7 +91,7 @@ export default function LibraryPage() {
               className={`px-4 py-2 rounded-full text-sm font-medium transition-colors border ${
                 !activeFilter
                   ? "bg-primary text-primary-foreground border-primary"
-                  : "bg-transparent border-white/10 text-muted-foreground hover:text-white hover:border-white/20"
+                  : "bg-white/10 border-white/20 text-white/80 hover:text-white hover:bg-white/15 hover:border-white/30"
               }`}
             >
               All
@@ -104,7 +104,7 @@ export default function LibraryPage() {
                 className={`px-4 py-2 rounded-full text-sm font-medium transition-colors border ${
                   activeFilter?.id === symptom.id
                     ? "bg-primary text-primary-foreground border-primary"
-                    : "bg-transparent border-white/10 text-muted-foreground hover:text-white hover:border-white/20"
+                    : "bg-white/10 border-white/20 text-white/80 hover:text-white hover:bg-white/15 hover:border-white/30"
                 }`}
               >
                 {symptom.label}
@@ -116,7 +116,7 @@ export default function LibraryPage() {
 
       {activeFilter && (
         <div className="flex items-center gap-3 px-4 py-3 rounded-xl bg-white/10 border border-white/20 text-sm">
-          <span className="font-medium">Showing {visiblePatterns.length} behavior{visiblePatterns.length !== 1 ? "s" : ""}:</span>
+          <span className="font-medium text-white">Showing {visiblePatterns.length} behavior{visiblePatterns.length !== 1 ? "s" : ""}:</span>
           <span className="text-white/80 flex-1">{activeFilter.label}</span>
           <button
             type="button"
@@ -128,7 +128,7 @@ export default function LibraryPage() {
         </div>
       )}
 
-      <div className="pt-6 border-t border-white/5">
+      <div className="pt-6 border-t border-white/10">
         {isLoadingPatterns ? (
           <div className="flex justify-center py-20">
             <Loader2 className="w-8 h-8 animate-spin text-muted-foreground" />
@@ -145,7 +145,7 @@ export default function LibraryPage() {
             <p className="text-sm text-muted-foreground/60">{(error as any)?.message || "API error — please try refreshing the page."}</p>
           </div>
         ) : (
-          <div className="text-center py-20 p-8 border border-white/5 rounded-2xl bg-white/[0.02]">
+          <div className="text-center py-20 p-8 border border-white/10 rounded-2xl bg-white/5">
             <p className="text-muted-foreground text-lg mb-2">No behaviors found</p>
             <p className="text-sm text-muted-foreground/60">Try adjusting your search terms or filters.</p>
           </div>
