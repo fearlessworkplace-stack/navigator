@@ -1,4 +1,4 @@
-import { pgTable, serial, integer, text, jsonb, timestamp } from "drizzle-orm/pg-core";
+import { pgTable, serial, integer, text, jsonb, timestamp, boolean } from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod/v4";
 
@@ -80,3 +80,9 @@ export const politicalSkillsTable = pgTable("political_skills", {
 });
 
 export type PoliticalSkill = typeof politicalSkillsTable.$inferSelect;
+
+export const promoCodesTable = pgTable("promo_codes", {
+  code: text("code").primaryKey(),
+  usedAt: timestamp("used_at"),
+  usedByEmail: text("used_by_email"),
+});

@@ -1,8 +1,8 @@
 import { Router } from "express";
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
-import { db, usersTable } from "@workspace/db";
-import { eq } from "drizzle-orm";
+import { db, usersTable, promoCodesTable } from "@workspace/db";
+import { eq, sql } from "drizzle-orm";
 import Stripe from "stripe";
 
 const router = Router();
@@ -25,14 +25,27 @@ router.post("/register", async (req, res) => {
     if (stripeKey) {
       // Check promo code first
       if (promoCode) {
+        const normalizedCode = promoCode.trim().toUpperCase();
         const validCodes = (process.env.PROMO_CODES || "")
           .split(",")
           .map(c => c.trim().toUpperCase())
           .filter(Boolean);
-        if (!validCodes.includes(promoCode.trim().toUpperCase())) {
+
+        if (!validCodes.includes(normalizedCode)) {
           return res.status(400).json({ error: "Invalid access code. Please check and try again." });
         }
-        // Promo code is valid — skip Stripe verification
+
+        // Check if this code has already been used
+        const [existing] = await db
+          .select()
+          .from(promoCodesTable)
+          .where(eq(promoCodesTable.code, normalizedCode))
+          .limit(1);
+
+        if (existing?.usedAt) {
+          return res.status(400).json({ error: "This access code has already been used." });
+        }
+        // Promo code is valid and unused — mark it used after registration below
       } else if (sessionId) {
         // Verify Stripe payment
         const stripe = new Stripe(stripeKey);
@@ -63,6 +76,18 @@ router.post("/register", async (req, res) => {
       hasPaid: true,
       stripeSessionId: sessionId || null,
     }).returning();
+
+    // Burn the promo code so it can't be reused
+    if (promoCode) {
+      const normalizedCode = promoCode.trim().toUpperCase();
+      await db
+        .insert(promoCodesTable)
+        .values({ code: normalizedCode, usedAt: new Date(), usedByEmail: email })
+        .onConflictDoUpdate({
+          target: promoCodesTable.code,
+          set: { usedAt: new Date(), usedByEmail: email },
+        });
+    }
 
     const token = createToken(user.id);
     return res.json({
