@@ -26,8 +26,8 @@
   --color-accent: hsl(195 45% 47%);
   --color-accent-foreground: hsl(0 0% 98%);
   
-  --color-destructive: hsl(0 62.8% 40%);
-  --color-destructive-foreground: hsl(0 0% 98%);
+  --color-destructive: hsl(15 90% 65%);
+  --color-destructive-foreground: hsl(20 30% 10%);
   
   --color-border: hsl(195 38% 46%);
   --color-input: hsl(195 38% 46%);
