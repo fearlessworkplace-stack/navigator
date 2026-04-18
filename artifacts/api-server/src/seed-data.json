@@ -4771,6 +4771,96 @@
         94,
         98
       ]
+    },
+    {
+      "id": 104,
+      "text": "Your manager requires sign-off before minor work can proceed, pings you multiple times a day outside any agreed check-in, or stalls work because they alone must approve decisions. Or someone monopolizes discussions, dismisses input without consideration, and reacts badly when questioned — and the team's mood has become hostage to that person's emotional state.",
+      "pattern_ids": [
+        1,
+        2,
+        3,
+        109,
+        120
+      ]
+    },
+    {
+      "id": 105,
+      "text": "You are physically present on a team but your contributions go unacknowledged — ideas are passed over until someone else repeats them. Or you have noticed that colleagues who were neutral have become aligned against your position, social invitations have dried up, or opportunities and relationships that should reach you are being redirected around you.",
+      "pattern_ids": [
+        99,
+        101,
+        112,
+        126,
+        128
+      ]
+    },
+    {
+      "id": 106,
+      "text": "You have been assigned work with no resources, unclear criteria, or an unworkable timeline that makes failure feel predetermined. Or someone has moved to unusual closeness very quickly, asks personal questions framed as genuine interest, makes comments that feel off but stay just below what you can name, or uses physical presence to create discomfort during interactions.",
+      "pattern_ids": [
+        100,
+        115,
+        134,
+        135,
+        136
+      ]
+    },
+    {
+      "id": 107,
+      "text": "You leave a conversation confused and unable to recall your own position clearly. Or someone's anger arrives suddenly at a scale that doesn't match the trigger, the team's anxiety or hostility tracks one person's emotional state, an impact you describe is met with blank indifference, or attempts to raise an issue are met with complete flat disengagement.",
+      "pattern_ids": [
+        107,
+        117,
+        118,
+        119,
+        122
+      ]
+    },
+    {
+      "id": 108,
+      "text": "Mistakes or concerns are called out in group settings without any prior private conversation. Or feedback targets you as a person rather than a specific behavior, visible contempt — eye rolls or dismissive sighs — communicates that your contributions are beneath consideration, or you are corrected in ways that invite others to judge rather than inform.",
+      "pattern_ids": [
+        111,
+        116,
+        121,
+        123,
+        125
+      ]
+    },
+    {
+      "id": 109,
+      "text": "You step into a new role or team and the room is already cooler than the circumstances explain. Or your work is being misrepresented to people upstream, complaints and accusations multiply faster than you can address them, someone is collaborative to your face and disparaging elsewhere, or the real motives behind decisions are never stated directly.",
+      "pattern_ids": [
+        104,
+        113,
+        129,
+        131,
+        133
+      ]
+    },
+    {
+      "id": 110,
+      "text": "Recognition flows to peers in comparable roles but consistently bypasses you. Or a colleague who was warm has become noticeably cooler after a disagreement, negative treatment began or intensified after you raised a formal concern or exercised a workplace right, or abusive behavior toward others is excused and allowed to continue because the person gets results.",
+      "pattern_ids": [
+        103,
+        114,
+        124,
+        132
+      ]
+    },
+    {
+      "id": 111,
+      "text": "Public praise positions you in a role that limits rather than advances you. Or someone agrees enthusiastically in person and follows through on nothing, reflexive objections kill ideas before any real analysis, you find yourself apologizing for things you did not do wrong, a person behaves very differently depending on who holds power in the room, or someone builds trust unusually fast and shares personal details to create a sense of closeness while gathering information or access.",
+      "pattern_ids": [
+        102,
+        105,
+        106,
+        108,
+        110,
+        127,
+        130,
+        137
+      ]
     }
   ]
 }
