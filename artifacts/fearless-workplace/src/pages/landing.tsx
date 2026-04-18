@@ -41,20 +41,20 @@ export default function LandingPage() {
         className="max-w-3xl space-y-8"
       >
         <div className="mb-4">
-          <img src="/logo.png" alt="Fearless Workplace" className="h-32 w-auto mx-auto" />
+          <img src="/logo.png" alt="Fearless Workplace Navigator" className="h-32 w-auto mx-auto" />
         </div>
         
         <h1 className="text-5xl md:text-7xl font-display font-bold tracking-tight text-gradient">
-          Navigate workplace toxicity with confidence.
+          Navigate workplace politics with confidence.
         </h1>
         
         <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-          A comprehensive behavior library and assessment tool designed to help you identify, document, and gracefully handle difficult workplace behaviors before they drain you.
+          A comprehensive field guide to 137 difficult workplace behaviors — plus a Political Skill Builder grounded in research. Identify what's happening, understand why, and know exactly what to say.
         </p>
 
         <div className="flex flex-col items-center gap-3 pt-8">
           <div className="flex items-center gap-2 text-3xl font-display font-bold text-foreground">
-            $11
+            $14
             <span className="text-base font-normal text-muted-foreground">one-time · lifetime access</span>
           </div>
 
@@ -91,7 +91,7 @@ export default function LandingPage() {
         <div className="pt-12 grid grid-cols-1 sm:grid-cols-3 gap-6 text-left max-w-4xl mx-auto">
           {[
             "137 behaviors documented",
-            "Actionable scripts & tactics",
+            "Political Skill Builder — 33 skills",
             "24-question diagnostic assessment"
           ].map((feature, i) => (
             <div key={i} className="flex items-start gap-3 text-sm text-muted-foreground">

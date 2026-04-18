@@ -29,10 +29,10 @@ router.post("/create-checkout", async (req, res) => {
           price_data: {
             currency: "usd",
             product_data: {
-              name: "Fearless Workplace Field Guide",
-              description: "Lifetime access to all 95 documented workplace behavior patterns, the 24-question assessment tool, and the full tactics library.",
+              name: "Fearless Workplace Navigator",
+              description: "Lifetime access to 137 documented workplace behavior patterns, the Political Skill Builder (33 research-backed skills), the 24-question assessment tool, and the full tactics library.",
             },
-            unit_amount: 1100,
+            unit_amount: 1400,
           },
           quantity: 1,
         },

@@ -122,7 +122,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
       </main>
       
       <footer className="py-8 text-center text-sm text-muted-foreground border-t border-white/5 mt-auto">
-        <p>© {new Date().getFullYear()} Fearless Workplace. All rights reserved.</p>
+        <p>© {new Date().getFullYear()} Fearless Workplace Navigator. All rights reserved.</p>
       </footer>
     </div>
   );

@@ -48,7 +48,7 @@ export default function RegisterPage() {
       >
         <div className="text-center mb-8">
           <h1 className="text-2xl font-display font-semibold mb-2">Create your account</h1>
-          <p className="text-muted-foreground text-sm">Get full access to the Fearless Workplace library.</p>
+          <p className="text-muted-foreground text-sm">Get full access to the Fearless Workplace Navigator.</p>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4">
