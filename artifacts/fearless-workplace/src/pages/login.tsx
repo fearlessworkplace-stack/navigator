@@ -60,7 +60,7 @@ export default function LoginPage() {
               value={email}
               onChange={e => setEmail(e.target.value)}
               placeholder="you@example.com"
-              className="bg-secondary/40 text-card-foreground"
+              className="bg-slate-50 border-slate-200"
             />
           </div>
 
@@ -72,7 +72,8 @@ export default function LoginPage() {
               required 
               value={password}
               onChange={e => setPassword(e.target.value)}
-              className="bg-secondary/40 text-card-foreground"
+              placeholder="Your password"
+              className="bg-slate-50 border-slate-200"
             />
           </div>
 
