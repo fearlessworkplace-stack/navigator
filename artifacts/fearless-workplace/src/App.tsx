@@ -17,6 +17,8 @@ import LibraryPage from "./pages/library";
 import PatternDetailPage from "./pages/pattern-detail";
 import AzIndexPage from "./pages/az-index";
 import MyResultsPage from "./pages/my-results";
+import PoliticalSkillBuilderPage from "./pages/political-skill-builder";
+import PoliticalSkillDetailPage from "./pages/political-skill-detail";
 
 // Setup global fetch interceptor to inject Authorization header
 const originalFetch = window.fetch;
@@ -85,6 +87,14 @@ function Router() {
 
         <Route path="/my-results">
           <ProtectedRoute component={MyResultsPage} />
+        </Route>
+
+        <Route path="/skill-builder">
+          <ProtectedRoute component={PoliticalSkillBuilderPage} />
+        </Route>
+
+        <Route path="/skill-builder/:slug">
+          <ProtectedRoute component={PoliticalSkillDetailPage} />
         </Route>
 
         <Route component={NotFound} />

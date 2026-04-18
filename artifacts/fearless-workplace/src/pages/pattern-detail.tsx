@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { useRoute, Link } from "wouter";
 import { useGetPatterns, useGetPattern } from "@workspace/api-client-react";
-import { ArrowLeft, Loader2, Lightbulb, AlertTriangle, FileText, BookMarked } from "lucide-react";
+import { ArrowLeft, Loader2, Lightbulb, AlertTriangle, FileText, BookMarked, MessageSquare, TrendingUp } from "lucide-react";
 import { track } from "@/lib/track";
 
 export default function PatternDetailPage() {
@@ -108,28 +108,70 @@ export default function PatternDetailPage() {
           </section>
         </div>
 
+        {/* What to Say */}
+        {pattern.examplePhrasing && pattern.examplePhrasing.length > 0 && (
+          <section className="bg-primary/5 p-6 md:p-8 rounded-3xl border border-primary/20">
+            <h2 className="text-2xl font-display font-semibold mb-6 flex items-center gap-2">
+              <MessageSquare className="text-primary w-6 h-6" /> What to Say
+            </h2>
+            <div className="space-y-4">
+              {pattern.examplePhrasing.map((phrase, i) => (
+                <div key={i} className="flex items-start gap-4">
+                  <span className="shrink-0 w-7 h-7 rounded-full bg-primary/20 text-primary text-sm font-bold flex items-center justify-center mt-0.5">
+                    {i + 1}
+                  </span>
+                  <p className="text-white/90 leading-relaxed">{phrase}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {/* Skill to Build */}
+        {pattern.skillToBuild && (
+          <section className="bg-card p-6 md:p-8 rounded-3xl border border-white/10">
+            <h2 className="text-xl font-display font-semibold mb-3 flex items-center gap-2">
+              <TrendingUp className="text-primary w-5 h-5" /> Build This Skill
+            </h2>
+            <p className="text-sm text-muted-foreground mb-4">
+              Handling this behavior well requires developing a specific capability:
+            </p>
+            <Link
+              href={`/skill-builder/${pattern.skillToBuild.toLowerCase().replace(/[^a-z0-9\s-]/g, '').replace(/\s+/g, '-').replace(/-+/g, '-').trim()}`}
+              className="inline-flex items-center gap-3 px-5 py-3 bg-primary/20 hover:bg-primary/30 border border-primary/30 rounded-xl transition-all group"
+            >
+              <span className="font-semibold text-primary">{pattern.skillToBuild}</span>
+              <ArrowLeft className="w-4 h-4 text-primary rotate-180 group-hover:translate-x-1 transition-transform" />
+            </Link>
+          </section>
+        )}
+
         {/* What to Watch For */}
-        <section className="bg-destructive/5 p-6 md:p-8 rounded-3xl border border-destructive/20">
-          <h2 className="text-2xl font-display font-semibold mb-4 flex items-center gap-2 text-destructive/90">
-            <AlertTriangle className="w-6 h-6" /> What to Watch For
-          </h2>
-          <p className="text-muted-foreground">{pattern.watchFor}</p>
-        </section>
+        {pattern.watchFor && (
+          <section className="bg-destructive/5 p-6 md:p-8 rounded-3xl border border-destructive/20">
+            <h2 className="text-2xl font-display font-semibold mb-4 flex items-center gap-2 text-destructive/90">
+              <AlertTriangle className="w-6 h-6" /> What to Watch For
+            </h2>
+            <p className="text-muted-foreground">{pattern.watchFor}</p>
+          </section>
+        )}
 
         {/* Documentation */}
-        <section>
-          <h2 className="text-2xl font-display font-semibold mb-4 flex items-center gap-2">
-            <FileText className="text-primary w-6 h-6" /> Documentation Tips
-          </h2>
-          <ul className="space-y-3">
-            {pattern.documentationTips.map((item, i) => (
-              <li key={i} className="flex items-start gap-3">
-                <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-white/40 shrink-0" />
-                <span className="text-muted-foreground">{item}</span>
-              </li>
-            ))}
-          </ul>
-        </section>
+        {pattern.documentationTips && pattern.documentationTips.length > 0 && (
+          <section>
+            <h2 className="text-2xl font-display font-semibold mb-4 flex items-center gap-2">
+              <FileText className="text-primary w-6 h-6" /> Documentation Tips
+            </h2>
+            <ul className="space-y-3">
+              {pattern.documentationTips.map((item, i) => (
+                <li key={i} className="flex items-start gap-3">
+                  <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-white/40 shrink-0" />
+                  <span className="text-muted-foreground">{item}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
 
         {/* Related */}
         {pattern.relatedPatterns && pattern.relatedPatterns.length > 0 && (

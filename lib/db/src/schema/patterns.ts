@@ -16,10 +16,12 @@ export const patternsTable = pgTable("patterns", {
   backupTacticTitle: text("backup_tactic_title").notNull(),
   backupTacticDescription: text("backup_tactic_description").notNull(),
   backupTacticScript: text("backup_tactic_script").notNull(),
-  watchFor: text("watch_for").notNull(),
+  watchFor: text("watch_for").notNull().default(""),
   documentationTips: jsonb("documentation_tips").notNull().$type<string[]>(),
   relatedPatternIds: jsonb("related_pattern_ids").notNull().$type<number[]>(),
   references: jsonb("references").notNull().default([]).$type<string[]>(),
+  examplePhrasing: jsonb("example_phrasing").notNull().default([]).$type<string[]>(),
+  skillToBuild: text("skill_to_build"),
   createdAt: timestamp("created_at").notNull().defaultNow(),
 });
 
@@ -61,3 +63,20 @@ export const eventsTable = pgTable("events", {
 });
 
 export type Event = typeof eventsTable.$inferSelect;
+
+export const politicalSkillsTable = pgTable("political_skills", {
+  id: serial("id").primaryKey(),
+  skillName: text("skill_name").notNull(),
+  slug: text("slug").notNull().unique(),
+  skillCategory: text("skill_category").notNull(),
+  ferrisDimension: text("ferris_dimension").notNull(),
+  whyItMatters: text("why_it_matters").notNull(),
+  gapIndicator: text("gap_indicator").notNull(),
+  developmentAction: text("development_action").notNull(),
+  practicePhrase: text("practice_phrase").notNull(),
+  sourceAnchor: text("source_anchor").notNull(),
+  references: jsonb("references").notNull().default([]).$type<string[]>(),
+  createdAt: timestamp("created_at").notNull().defaultNow(),
+});
+
+export type PoliticalSkill = typeof politicalSkillsTable.$inferSelect;

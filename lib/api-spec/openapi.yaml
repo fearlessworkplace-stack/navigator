@@ -17,6 +17,8 @@ tags:
     description: Workplace assessment
   - name: payments
     description: Payment processing
+  - name: politicalSkills
+    description: Political Skill Builder
 paths:
   /healthz:
     get:
@@ -253,6 +255,51 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
 
+  /political-skills:
+    get:
+      operationId: getPoliticalSkills
+      tags: [politicalSkills]
+      summary: Get all political skills
+      parameters:
+        - name: dimension
+          in: query
+          schema:
+            type: string
+      responses:
+        "200":
+          description: List of political skills
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/PoliticalSkillSummary"
+
+  /political-skills/{slug}:
+    get:
+      operationId: getPoliticalSkill
+      tags: [politicalSkills]
+      summary: Get a single political skill by slug
+      parameters:
+        - name: slug
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Political skill detail
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PoliticalSkillDetail"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
   /payments/webhook:
     post:
       operationId: stripeWebhook
@@ -415,6 +462,13 @@ components:
           type: array
           items:
             type: string
+        examplePhrasing:
+          type: array
+          items:
+            type: string
+        skillToBuild:
+          type: string
+          nullable: true
       required:
         - id
         - name
@@ -433,6 +487,7 @@ components:
         - documentationTips
         - relatedPatterns
         - references
+        - examplePhrasing
 
     Symptom:
       type: object
@@ -538,3 +593,66 @@ components:
           type: string
       required:
         - sessionId
+
+    PoliticalSkillSummary:
+      type: object
+      properties:
+        id:
+          type: integer
+        skillName:
+          type: string
+        slug:
+          type: string
+        ferrisDimension:
+          type: string
+        skillCategory:
+          type: string
+        gapIndicator:
+          type: string
+      required:
+        - id
+        - skillName
+        - slug
+        - ferrisDimension
+        - skillCategory
+        - gapIndicator
+
+    PoliticalSkillDetail:
+      type: object
+      properties:
+        id:
+          type: integer
+        skillName:
+          type: string
+        slug:
+          type: string
+        skillCategory:
+          type: string
+        ferrisDimension:
+          type: string
+        whyItMatters:
+          type: string
+        gapIndicator:
+          type: string
+        developmentAction:
+          type: string
+        practicePhrase:
+          type: string
+        sourceAnchor:
+          type: string
+        references:
+          type: array
+          items:
+            type: string
+      required:
+        - id
+        - skillName
+        - slug
+        - skillCategory
+        - ferrisDimension
+        - whyItMatters
+        - gapIndicator
+        - developmentAction
+        - practicePhrase
+        - sourceAnchor
+        - references

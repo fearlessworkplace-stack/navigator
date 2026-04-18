@@ -6,6 +6,7 @@ import symptomsRouter from "./symptoms";
 import assessmentRouter from "./assessment";
 import paymentsRouter from "./payments";
 import analyticsRouter from "./analytics";
+import politicalSkillsRouter from "./political-skills";
 
 const router: IRouter = Router();
 
@@ -16,5 +17,6 @@ router.use("/symptoms", symptomsRouter);
 router.use("/assessment", assessmentRouter);
 router.use("/payments", paymentsRouter);
 router.use("/analytics", analyticsRouter);
+router.use("/political-skills", politicalSkillsRouter);
 
 export default router;

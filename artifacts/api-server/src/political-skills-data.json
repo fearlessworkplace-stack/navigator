@@ -1,0 +1,568 @@
+[
+  {
+    "id": 1,
+    "skill_name": "Reading hidden agendas",
+    "slug": "reading-hidden-agendas",
+    "skill_category": "Social Astuteness",
+    "ferris_dimension": "Social Astuteness",
+    "why_it_matters": "Most workplace decisions have a stated reason and a real reason. The person who can tell them apart stops being surprised and starts being strategic.",
+    "gap_indicator": "I take proposals at face value and find out later there was a subtext I completely missed.",
+    "development_action": "For your next proposal or meeting, ask yourself before you walk in: who benefits most if this goes a certain way? Compare that to the stated rationale.",
+    "practice_phrase": "Help me understand the full picture here — what are the competing interests we are navigating?",
+    "source_anchor": "Ferris PSI Item 2 — sensing motivations and hidden agendas",
+    "references": [
+      "Ferris, G.R. et al. (2005). Development and validation of the Political Skill Inventory. Journal of Management, 31, 126-152.",
+      "Pfeffer, J. (1992). Managing with Power. Harvard Business School Press."
+    ],
+    "created_at": "2026-04-18T00:56:57.190Z"
+  },
+  {
+    "id": 2,
+    "skill_name": "Sensing what is not being said in meetings",
+    "slug": "sensing-what-is-not-being-said-in-meetings",
+    "skill_category": "Social Astuteness",
+    "ferris_dimension": "Social Astuteness",
+    "why_it_matters": "The most important information in a room is often not spoken. Energy shifts, silences, and who defers to whom tell you more than the agenda does.",
+    "gap_indicator": "I often leave meetings feeling like something important happened that I did not quite catch.",
+    "development_action": "In your next meeting, spend the first five minutes observing before contributing. Notice who goes quiet when certain topics come up and what subjects cause a shift in energy.",
+    "practice_phrase": "Before we move on — I want to make sure I am reading the room correctly. Is there something we have not said yet?",
+    "source_anchor": "Ferris PSI Item 4 — paying close attention to facial expressions and nonverbal cues",
+    "references": [
+      "Ferris, G.R. et al. (2005). Development and validation of the Political Skill Inventory. Journal of Management, 31, 126-152.",
+      "Goleman, D. (1995). Emotional Intelligence. Bloomsbury."
+    ],
+    "created_at": "2026-04-18T00:56:57.190Z"
+  },
+  {
+    "id": 3,
+    "skill_name": "Understanding what each person is protecting",
+    "slug": "understanding-what-each-person-is-protecting",
+    "skill_category": "Social Astuteness",
+    "ferris_dimension": "Social Astuteness",
+    "why_it_matters": "Resistance is rarely about logic. People protect status, territory, relationships, and identity. When you understand what someone stands to lose, you stop being confused by their behavior.",
+    "gap_indicator": "I am surprised when people resist ideas that seem obviously good. I do not understand what they are afraid of losing.",
+    "development_action": "Before your next proposal, write down what each key stakeholder stands to gain or lose if it succeeds. Address the loss before you pitch the gain.",
+    "practice_phrase": "Help me understand your concerns about this — I want to make sure I am not missing something important to you.",
+    "source_anchor": "Carnegie Part 3 Principle 8 — try honestly to see things from the other person's point of view | Pfeffer — managing dependencies",
+    "references": [
+      "Carnegie, D. (1936). How to Win Friends and Influence People. Simon & Schuster.",
+      "Pfeffer, J. (1981). Power in Organizations. Pitman."
+    ],
+    "created_at": "2026-04-18T00:56:57.190Z"
+  },
+  {
+    "id": 4,
+    "skill_name": "Knowing your actual position in the informal network",
+    "slug": "knowing-your-actual-position-in-the-informal-network",
+    "skill_category": "Social Astuteness",
+    "ferris_dimension": "Social Astuteness",
+    "why_it_matters": "The org chart tells you reporting lines. The real network tells you whose opinion shapes decisions, who controls information flow, and where you actually sit in that picture.",
+    "gap_indicator": "I keep getting blindsided by decisions that were clearly made before the meeting I was in.",
+    "development_action": "Draw your real power map this week — not the org chart. For each key decision that affects you, write down who influences the outcome and how they are connected to each other.",
+    "practice_phrase": "Before this gets to the formal meeting — who are the people whose buy-in actually matters here?",
+    "source_anchor": "Ferris PSI Item 5 — intuition about how to present yourself | Pfeffer — coalition building before formal decisions",
+    "references": [
+      "Pfeffer, J. (1992). Managing with Power. Harvard Business School Press.",
+      "Ferris, G.R. et al. (2007). Political skill in organizations. Journal of Management, 33(3), 290-320."
+    ],
+    "created_at": "2026-04-18T00:56:57.190Z"
+  },
+  {
+    "id": 5,
+    "skill_name": "Sensing when you are being tested",
+    "slug": "sensing-when-you-are-being-tested",
+    "skill_category": "Social Astuteness",
+    "ferris_dimension": "Social Astuteness",
+    "why_it_matters": "Loyalty, discretion, and judgment are all evaluated informally before anyone tells you they are watching. The people who know this perform consistently. The people who do not get caught off guard.",
+    "gap_indicator": "I find out after the fact that a situation was a test of my loyalty or judgment — and I did not know I was being evaluated.",
+    "development_action": "When someone brings you information, an opportunity, or a request that feels slightly off, pause before responding. Ask yourself what is actually being measured here.",
+    "practice_phrase": "That is interesting — let me think about that before I respond.",
+    "source_anchor": "Ferris PSI Item 1 — understanding people very well | Templar — keep your own counsel",
+    "references": [
+      "Ferris, G.R. et al. (2005). Development and validation of the Political Skill Inventory. Journal of Management, 31, 126-152.",
+      "Templar, R. (2005). The Rules of Work. Pearson Education."
+    ],
+    "created_at": "2026-04-18T00:56:57.190Z"
+  },
+  {
+    "id": 6,
+    "skill_name": "Distinguishing personal from political",
+    "slug": "distinguishing-personal-from-political",
+    "skill_category": "Social Astuteness",
+    "ferris_dimension": "Social Astuteness",
+    "why_it_matters": "Taking political behavior personally drains energy and produces the wrong response. Missing something that is actually personal because you assumed it was political is equally costly.",
+    "gap_indicator": "I take things personally that are actually political — or I miss things that are personal because I assume everything is political.",
+    "development_action": "When something feels like an attack, run it through two questions: Is this about me specifically, or about the position or resource I represent? Would this person do the same to anyone in my role?",
+    "practice_phrase": "I want to make sure I am reading this accurately before I respond.",
+    "source_anchor": "Ferris PSI Item 3 — knowing the right things to say or do | Goleman — self-awareness as foundation for social intelligence",
+    "references": [
+      "Goleman, D. (1995). Emotional Intelligence. Bloomsbury.",
+      "Ferris, G.R. et al. (2005). Development and validation of the Political Skill Inventory. Journal of Management, 31, 126-152."
+    ],
+    "created_at": "2026-04-18T00:56:57.190Z"
+  },
+  {
+    "id": 7,
+    "skill_name": "Reading emotional tone as information",
+    "slug": "reading-emotional-tone-as-information",
+    "skill_category": "Social Astuteness",
+    "ferris_dimension": "Social Astuteness",
+    "why_it_matters": "People communicate far more through tone, energy, and body language than through words. Missing this layer means you are working with incomplete data in every conversation.",
+    "gap_indicator": "I focus on what people say and miss what they are communicating through tone or energy.",
+    "development_action": "In your next one-on-one, track the emotional tone of the conversation separately from the content. What is the person's affect telling you that their words are not?",
+    "practice_phrase": "You seem hesitant about this — is there something more on your mind?",
+    "source_anchor": "Ferris PSI Item 4 — paying close attention to facial expressions | Goleman — empathy and reading nonverbal cues",
+    "references": [
+      "Goleman, D. (1995). Emotional Intelligence. Bloomsbury.",
+      "Ferris, G.R. et al. (2005). Development and validation of the Political Skill Inventory. Journal of Management, 31, 126-152."
+    ],
+    "created_at": "2026-04-18T00:56:57.190Z"
+  },
+  {
+    "id": 8,
+    "skill_name": "Framing proposals around what the other person actually wants",
+    "slug": "framing-proposals-around-what-the-other-person-actually-wants",
+    "skill_category": "Interpersonal Influence",
+    "ferris_dimension": "Interpersonal Influence",
+    "why_it_matters": "An idea framed around your priorities will get resistance. The same idea framed around the other person's priorities gets traction. The logic does not change — the entry point does.",
+    "gap_indicator": "My ideas are good but they do not get traction. People seem uninterested even when the logic is sound.",
+    "development_action": "Before your next pitch, write down what each key person actually cares about — their pressures, priorities, and measures of success. Reframe your proposal in their language, not yours.",
+    "practice_phrase": "I know your biggest focus right now is [their priority] — here is how this connects directly to that.",
+    "source_anchor": "Carnegie Part 1 Principle 3 — arouse in the other person an eager want | Carnegie Part 2 Principle 5 — talk in terms of the other person's interests",
+    "references": [
+      "Carnegie, D. (1936). How to Win Friends and Influence People. Simon & Schuster.",
+      "Cialdini, R.B. (2001). Influence: Science and Practice. Allyn & Bacon."
+    ],
+    "created_at": "2026-04-18T00:56:57.190Z"
+  },
+  {
+    "id": 9,
+    "skill_name": "Using questions to move people rather than arguments",
+    "slug": "using-questions-to-move-people-rather-than-arguments",
+    "skill_category": "Interpersonal Influence",
+    "ferris_dimension": "Interpersonal Influence",
+    "why_it_matters": "Direct challenge triggers defensiveness. A well-placed question creates the same shift without the resistance — and lets the other person arrive at the conclusion themselves.",
+    "gap_indicator": "I make my case directly and it creates resistance. People dig in rather than opening up.",
+    "development_action": "In your next disagreement, replace your first three statements with questions. Ask the other person to explain their reasoning before you counter it.",
+    "practice_phrase": "Help me understand your thinking on this — what is driving that position?",
+    "source_anchor": "Carnegie Part 3 Principle 5 — get the other person saying yes | Carnegie Part 4 Principle 4 — ask questions instead of giving orders",
+    "references": [
+      "Carnegie, D. (1936). How to Win Friends and Influence People. Simon & Schuster.",
+      "Bramson, R. (1981). Coping with Difficult People. Anchor Press/Doubleday",
+      "Morwitz, V.G., & Fitzsimons, G.J. (2004). The mere-measurement effect: Why does measuring intentions change actual behavior? Journal of Consumer Research, 31(4), 762-769."
+    ],
+    "created_at": "2026-04-18T00:56:57.190Z"
+  },
+  {
+    "id": 10,
+    "skill_name": "Making people feel heard before persuading them",
+    "slug": "making-people-feel-heard-before-persuading-them",
+    "skill_category": "Interpersonal Influence",
+    "ferris_dimension": "Interpersonal Influence",
+    "why_it_matters": "People cannot hear your argument while they are waiting to be heard themselves. Demonstrating that you understand their position before making your own is not weakness — it is the precondition for influence.",
+    "gap_indicator": "People resist my ideas even when I am right. I can feel them shutting down before I have finished making my case.",
+    "development_action": "Before your next persuasive conversation, spend the first half genuinely understanding the other person's position. Summarize it back to them accurately before you make your own case.",
+    "practice_phrase": "Before I share my thinking — I want to make sure I understand where you are coming from. Here is what I am hearing you say.",
+    "source_anchor": "Carnegie Part 3 Principle 6 — let the other person do a great deal of the talking | Carnegie Part 3 Principle 8 — see things from the other person's point of view",
+    "references": [
+      "Carnegie, D. (1936). How to Win Friends and Influence People. Simon & Schuster.",
+      "Goleman, D. (1995). Emotional Intelligence. Bloomsbury."
+    ],
+    "created_at": "2026-04-18T00:56:57.190Z"
+  },
+  {
+    "id": 11,
+    "skill_name": "Letting the other person feel the idea is theirs",
+    "slug": "letting-the-other-person-feel-the-idea-is-theirs",
+    "skill_category": "Interpersonal Influence",
+    "ferris_dimension": "Interpersonal Influence",
+    "why_it_matters": "People champion what they feel ownership over. Seeding an idea and letting someone else develop it often produces more momentum than presenting it fully formed under your name.",
+    "gap_indicator": "I hold onto ownership of ideas so tightly that they stall — I would rather they fail than succeed without my name on them.",
+    "development_action": "Identify one current idea where letting someone else take visible ownership would move it further. Decide deliberately whether the outcome or the credit matters more.",
+    "practice_phrase": "I have been thinking about something along these lines — I would love your read on whether this has legs.",
+    "source_anchor": "Carnegie Part 3 Principle 7 — let the other person feel the idea is theirs",
+    "references": [
+      "Carnegie, D. (1936). How to Win Friends and Influence People. Simon & Schuster.",
+      "Pfeffer, J. (1992). Managing with Power. Harvard Business School Press."
+    ],
+    "created_at": "2026-04-18T00:56:57.190Z"
+  },
+  {
+    "id": 12,
+    "skill_name": "Timing — knowing when to push and when to wait",
+    "slug": "timing-knowing-when-to-push-and-when-to-wait",
+    "skill_category": "Interpersonal Influence",
+    "ferris_dimension": "Interpersonal Influence",
+    "why_it_matters": "The same idea raised at the wrong moment gets dismissed. Raised at the right moment it lands easily. Timing is a skill, not luck.",
+    "gap_indicator": "I raise things at the wrong moment and watch them get dismissed — then someone else raises the same thing later and it lands.",
+    "development_action": "Before your next ask or proposal, assess timing: Is this person under pressure right now? Is this issue already on their radar? Is there a better moment coming in the next two weeks?",
+    "practice_phrase": "I have something I want to raise with you — is now a good time or should we find a better moment?",
+    "source_anchor": "Pfeffer — timing as a power variable | Ferris PSI Item 3 — knowing the right things to say or do to influence",
+    "references": [
+      "Pfeffer, J. (1992). Managing with Power. Harvard Business School Press.",
+      "Ferris, G.R. et al. (2007). Political skill in organizations. Journal of Management, 33(3), 290-320."
+    ],
+    "created_at": "2026-04-18T00:56:57.190Z"
+  },
+  {
+    "id": 13,
+    "skill_name": "Building consensus informally before formal meetings",
+    "slug": "building-consensus-informally-before-formal-meetings",
+    "skill_category": "Interpersonal Influence",
+    "ferris_dimension": "Interpersonal Influence",
+    "why_it_matters": "Formal meetings rarely change minds — they ratify decisions already made in informal conversations. The person who does the pre-work controls the outcome.",
+    "gap_indicator": "I bring ideas to meetings cold and watch them get picked apart. I leave feeling like the meeting was an ambush.",
+    "development_action": "Before your next significant meeting, have at least one informal conversation with a key stakeholder. Incorporate their language and concerns when you present formally.",
+    "practice_phrase": "Before Thursday — I want to run something by you informally and get your read before it goes to the group.",
+    "source_anchor": "Pfeffer — coalition building before formal decisions | Furnham — savvy people work informally with peers and formally with superiors",
+    "references": [
+      "Pfeffer, J. (1992). Managing with Power. Harvard Business School Press.",
+      "Furnham, A. (2018). Savvy and skillful. The European Business Review."
+    ],
+    "created_at": "2026-04-18T00:56:57.190Z"
+  },
+  {
+    "id": 14,
+    "skill_name": "Disagreeing without triggering defensiveness",
+    "slug": "disagreeing-without-triggering-defensiveness",
+    "skill_category": "Interpersonal Influence",
+    "ferris_dimension": "Interpersonal Influence",
+    "why_it_matters": "How you disagree determines whether you get a conversation or a standoff. Directness without skill closes doors. Skill without directness is spineless. The goal is both.",
+    "gap_indicator": "When I push back on something, the other person gets defensive and the conversation shuts down.",
+    "development_action": "Next time you disagree, lead with what you agree with before stating your objection. Show you understand their position fully before you offer a different one.",
+    "practice_phrase": "I see exactly why you landed there — and I want to offer a different angle on one part of it.",
+    "source_anchor": "Carnegie Part 3 Principle 2 — show respect for others' opinions, never say you're wrong | Carnegie Part 3 Principle 3 — if you are wrong admit it quickly",
+    "references": [
+      "Carnegie, D. (1936). How to Win Friends and Influence People. Simon & Schuster.",
+      "Bramson, R. (1981). Coping with Difficult People. Anchor Press/Doubleday."
+    ],
+    "created_at": "2026-04-18T00:56:57.190Z"
+  },
+  {
+    "id": 15,
+    "skill_name": "Building relationships before you need them",
+    "slug": "building-relationships-before-you-need-them",
+    "skill_category": "Networking Ability",
+    "ferris_dimension": "Networking Ability",
+    "why_it_matters": "Relationships built during a crisis carry no weight. Relationships built before one carry everything. The time to invest is when nothing is at stake.",
+    "gap_indicator": "When things go sideways I realize I do not have anyone in my corner who has real influence.",
+    "development_action": "Identify three people outside your immediate team whose support would matter in a difficult situation. Schedule one low-stakes touchpoint with each this month.",
+    "practice_phrase": "I have been wanting to connect — I want to make sure we know each other's work better.",
+    "source_anchor": "Ferris PSI Items 10-15 — networking effort, building influential relationships, developing connections deliberately",
+    "references": [
+      "Ferris, G.R. et al. (2005). Development and validation of the Political Skill Inventory. Journal of Management, 31, 126-152.",
+      "Pfeffer, J. (1992). Managing with Power. Harvard Business School Press."
+    ],
+    "created_at": "2026-04-18T00:56:57.190Z"
+  },
+  {
+    "id": 16,
+    "skill_name": "Mapping advocates, neutrals, and risks",
+    "slug": "mapping-advocates-neutrals-and-risks",
+    "skill_category": "Networking Ability",
+    "ferris_dimension": "Networking Ability",
+    "why_it_matters": "Not everyone in your network is equally useful or equally safe. Knowing which category each person falls into determines where you invest your energy and what you share with whom.",
+    "gap_indicator": "I treat everyone the same and then get caught off guard when someone I thought was fine turns out to be working against me.",
+    "development_action": "Map your key relationships into three groups: advocates, neutrals, and risks. Spend the most energy this month converting one neutral to an advocate.",
+    "practice_phrase": "I want to make sure we are aligned on this before it moves forward.",
+    "source_anchor": "Ferris PSI Item 11 — building relationships with influential people | Pfeffer — managing dependencies",
+    "references": [
+      "Pfeffer, J. (1992). Managing with Power. Harvard Business School Press.",
+      "Cialdini, R.B. (2001). Influence: Science and Practice. Allyn & Bacon",
+      "Mendelow, A. (1991). Stakeholder Mapping. Proceedings of the 2nd International Conference on Information Systems.",
+      "Eden, C., & Ackermann, F. (1998). Making Strategy: The Journey of Strategic Management. Sage Publications."
+    ],
+    "created_at": "2026-04-18T00:56:57.190Z"
+  },
+  {
+    "id": 17,
+    "skill_name": "Giving before you need — reciprocity as a practice",
+    "slug": "giving-before-you-need-reciprocity-as-a-practice",
+    "skill_category": "Networking Ability",
+    "ferris_dimension": "Networking Ability",
+    "why_it_matters": "People help people who have helped them. Reciprocity is not manipulation — it is the baseline of functional professional relationships. The person who only reaches out when they need something gets treated accordingly.",
+    "gap_indicator": "When I need support or a favor I feel like I am asking for something I have not earned yet.",
+    "development_action": "This week do something useful for someone in your network with no immediate ask attached — share information, make an introduction, flag something relevant to their work.",
+    "practice_phrase": "I saw this and thought of you — thought it might be useful for what you are working on.",
+    "source_anchor": "Carnegie Part 2 Principle 1 — become genuinely interested in other people | Cialdini — reciprocity as influence principle",
+    "references": [
+      "Carnegie, D. (1936). How to Win Friends and Influence People. Simon & Schuster.",
+      "Cialdini, R.B. (2001). Influence: Science and Practice. Allyn & Bacon."
+    ],
+    "created_at": "2026-04-18T00:56:57.190Z"
+  },
+  {
+    "id": 18,
+    "skill_name": "Managing up — making your manager a genuine advocate",
+    "slug": "managing-up-making-your-manager-a-genuine-advocate",
+    "skill_category": "Networking Ability",
+    "ferris_dimension": "Networking Ability",
+    "why_it_matters": "Your manager's read of you shapes what opportunities reach you, how you are described in rooms you are not in, and whether someone goes to bat for you when it matters.",
+    "gap_indicator": "My relationship with my manager feels transactional. I do not think they would advocate for me if something came up.",
+    "development_action": "Find one way this week to make your manager's job easier or make them look better — without being asked. Then make sure they know you did it.",
+    "practice_phrase": "I wanted to keep you in the loop on this — and flag one thing you might want to know before the meeting on Thursday.",
+    "source_anchor": "Furnham — partner with your boss, make them a supporter | Ferris PSI Item 13 — using connections to make things happen",
+    "references": [
+      "Furnham, A. (2018). Savvy and skillful. The European Business Review.",
+      "Templar, R. (2005). The Rules of Work. Pearson Education."
+    ],
+    "created_at": "2026-04-18T00:56:57.190Z"
+  },
+  {
+    "id": 19,
+    "skill_name": "Building lateral relationships across the organization",
+    "slug": "building-lateral-relationships-across-the-organization",
+    "skill_category": "Networking Ability",
+    "ferris_dimension": "Networking Ability",
+    "why_it_matters": "Most of the decisions that affect your work are made by people who are not your manager. Lateral relationships give you information, access, and advocates that vertical relationships cannot.",
+    "gap_indicator": "My relationships are mostly within my own team. I do not really know the people in other departments whose decisions affect my work.",
+    "development_action": "Identify one person in a department that intersects with your work. Reach out this week with a genuine low-pressure reason to connect — something relevant to both of you.",
+    "practice_phrase": "I have been wanting to connect — our work overlaps more than I think we realize and I would love to understand your side better.",
+    "source_anchor": "Ferris PSI Items 14-15 — knowing important people, being well connected | Furnham — be a team player, develop positive relationships in all directions",
+    "references": [
+      "Ferris, G.R. et al. (2005). Development and validation of the Political Skill Inventory. Journal of Management, 31, 126-152.",
+      "Furnham, A. (2018). Savvy and skillful. The European Business Review."
+    ],
+    "created_at": "2026-04-18T00:56:57.190Z"
+  },
+  {
+    "id": 20,
+    "skill_name": "Maintaining relationships during and after conflict",
+    "slug": "maintaining-relationships-during-and-after-conflict",
+    "skill_category": "Networking Ability",
+    "ferris_dimension": "Networking Ability",
+    "why_it_matters": "The relationships that survive conflict are the ones that become genuinely durable. Pulling back entirely after tension is the fastest way to lose a relationship that could have become an alliance.",
+    "gap_indicator": "When things get tense with someone I pull back from the relationship entirely and it never recovers.",
+    "development_action": "After your next difficult conversation, do one small thing within 48 hours to signal the relationship continues — a neutral message, a relevant piece of information, a brief check-in.",
+    "practice_phrase": "I want to make sure we are still good. That conversation was hard but I value working with you.",
+    "source_anchor": "Carnegie Part 4 Principle 5 — let the other person save face | Ferris PSI Item 8 — develop good rapport with most people",
+    "references": [
+      "Carnegie, D. (1936). How to Win Friends and Influence People. Simon & Schuster.",
+      "Ferris, G.R. et al. (2005). Development and validation of the Political Skill Inventory. Journal of Management, 31, 126-152."
+    ],
+    "created_at": "2026-04-18T00:56:57.190Z"
+  },
+  {
+    "id": 21,
+    "skill_name": "Using your network to make things happen — not just to exist",
+    "slug": "using-your-network-to-make-things-happen-not-just-to-exist",
+    "skill_category": "Networking Ability",
+    "ferris_dimension": "Networking Ability",
+    "why_it_matters": "A network you never activate is just a contact list. Political skill means knowing when and how to call on relationships to move an outcome — without it feeling transactional.",
+    "gap_indicator": "I have relationships but I do not know how to leverage them when I actually need something. It feels awkward to ask.",
+    "development_action": "Identify one current situation where a relationship you have could help move something forward. Make one specific ask this week — framed around mutual benefit, not personal need.",
+    "practice_phrase": "I know this is in your area — I would value your perspective on how to approach this.",
+    "source_anchor": "Ferris PSI Item 13 — using connections and network to make things happen | Pfeffer — information and access as power resources",
+    "references": [
+      "Ferris, G.R. et al. (2005). Development and validation of the Political Skill Inventory. Journal of Management, 31, 126-152.",
+      "Pfeffer, J. (1992). Managing with Power. Harvard Business School Press."
+    ],
+    "created_at": "2026-04-18T00:56:57.190Z"
+  },
+  {
+    "id": 22,
+    "skill_name": "Showing genuine interest in other people",
+    "slug": "showing-genuine-interest-in-other-people",
+    "skill_category": "Apparent Sincerity",
+    "ferris_dimension": "Apparent Sincerity",
+    "why_it_matters": "People can tell the difference between someone who is performing interest and someone who actually has it. Genuine curiosity about others is both the ethical version of this skill and the more effective one.",
+    "gap_indicator": "People seem to sense that my interest in them is strategic rather than real — and they keep me at arm's length.",
+    "development_action": "In your next three conversations, ask one question about the other person's work or perspective that you are genuinely curious about — and then just listen without planning your next move.",
+    "practice_phrase": "I want to understand how you see this — not to respond to it, just to actually get it.",
+    "source_anchor": "Ferris PSI Item 18 — try to show genuine interest in other people | Carnegie Part 2 Principle 1 — become genuinely interested in other people",
+    "references": [
+      "Carnegie, D. (1936). How to Win Friends and Influence People. Simon & Schuster.",
+      "Ferris, G.R. et al. (2005). Development and validation of the Political Skill Inventory. Journal of Management, 31, 126-152."
+    ],
+    "created_at": "2026-04-18T00:56:57.190Z"
+  },
+  {
+    "id": 23,
+    "skill_name": "Being consistent — saying the same thing to everyone",
+    "slug": "being-consistent-saying-the-same-thing-to-everyone",
+    "skill_category": "Apparent Sincerity",
+    "ferris_dimension": "Apparent Sincerity",
+    "why_it_matters": "Inconsistency is the fastest way to lose credibility. People compare notes. If your position shifts depending on who is in the room, it gets noticed — and it defines you.",
+    "gap_indicator": "I have adjusted my position depending on who I was talking to and it has come back to damage my credibility.",
+    "development_action": "Before your next series of stakeholder conversations on a single topic, write down your actual position in one clear sentence. Hold to that sentence in every conversation, adjusting framing but not substance.",
+    "practice_phrase": "My position on this is [specific statement] — and that is consistent with what I have said to others on this.",
+    "source_anchor": "Ferris PSI Items 16-17 — sincerity in what you say and do | Templar — be consistent, be the same person in every room",
+    "references": [
+      "Ferris, G.R. et al. (2005). Development and validation of the Political Skill Inventory. Journal of Management, 31, 126-152.",
+      "Templar, R. (2005). The Rules of Work. Pearson Education."
+    ],
+    "created_at": "2026-04-18T00:56:57.190Z"
+  },
+  {
+    "id": 24,
+    "skill_name": "Following through — doing what you said you would do",
+    "slug": "following-through-doing-what-you-said-you-would-do",
+    "skill_category": "Apparent Sincerity",
+    "ferris_dimension": "Apparent Sincerity",
+    "why_it_matters": "Reliability is the simplest form of credibility and the one most people underestimate. Every commitment you keep compounds. Every one you drop quietly costs you.",
+    "gap_indicator": "I feel like people do not fully trust that I will follow through, even though I usually do.",
+    "development_action": "This week, identify one commitment you have made that is at risk of slipping. Either deliver early or get ahead of it with a proactive update before anyone has to ask.",
+    "practice_phrase": "I wanted to flag this before you had to ask — here is where things stand and here is my plan.",
+    "source_anchor": "Ferris PSI Item 16 — behavior that shows sincerity matters | Carnegie Part 2 Principle 2 — give honest and sincere appreciation",
+    "references": [
+      "Carnegie, D. (1936). How to Win Friends and Influence People. Simon & Schuster.",
+      "Templar, R. (2005). The Rules of Work. Pearson Education."
+    ],
+    "created_at": "2026-04-18T00:56:57.190Z"
+  },
+  {
+    "id": 25,
+    "skill_name": "Giving recognition to others genuinely and specifically",
+    "slug": "giving-recognition-to-others-genuinely-and-specifically",
+    "skill_category": "Apparent Sincerity",
+    "ferris_dimension": "Apparent Sincerity",
+    "why_it_matters": "Sincere specific recognition builds loyalty and goodwill that generic praise never does. People remember who saw their work accurately and acknowledged it — and they remember who did not.",
+    "gap_indicator": "I struggle to give recognition to others in a way that feels genuine rather than performative.",
+    "development_action": "This week identify one specific contribution someone made that you noticed and genuinely valued. Tell them what it was and why it mattered — one sentence, specific, no fanfare.",
+    "practice_phrase": "I want to name something I noticed — [specific thing they did] made a real difference because [specific reason].",
+    "source_anchor": "Carnegie Part 1 Principle 2 — give honest and sincere appreciation | Carnegie Part 4 Principle 1 — begin with praise and honest appreciation",
+    "references": [
+      "Carnegie, D. (1936). How to Win Friends and Influence People. Simon & Schuster.",
+      "Ferris, G.R. et al. (2005). Development and validation of the Political Skill Inventory. Journal of Management, 31, 126-152."
+    ],
+    "created_at": "2026-04-18T00:56:57.190Z"
+  },
+  {
+    "id": 26,
+    "skill_name": "Admitting mistakes quickly and without drama",
+    "slug": "admitting-mistakes-quickly-and-without-drama",
+    "skill_category": "Apparent Sincerity",
+    "ferris_dimension": "Apparent Sincerity",
+    "why_it_matters": "Accountability without defensiveness is rare and it builds credibility faster than almost anything else. The person who owns their mistakes cleanly and moves on is trusted. The person who defends and deflects is not.",
+    "gap_indicator": "When I am wrong I tend to either defend too long or over-apologize. Both damage my credibility.",
+    "development_action": "Next time you make a mistake, practice this three-part response: acknowledge it specifically, say what you are doing about it, and move forward without revisiting it.",
+    "practice_phrase": "I got that wrong. Here is what I am doing to fix it — and here is what I will do differently.",
+    "source_anchor": "Carnegie Part 3 Principle 3 — if you are wrong admit it quickly and emphatically",
+    "references": [
+      "Carnegie, D. (1936). How to Win Friends and Influence People. Simon & Schuster.",
+      "Templar, R. (2005). The Rules of Work. Pearson Education."
+    ],
+    "created_at": "2026-04-18T00:56:57.190Z"
+  },
+  {
+    "id": 27,
+    "skill_name": "Knowing how you are actually coming across",
+    "slug": "knowing-how-you-are-actually-coming-across",
+    "skill_category": "Self-Awareness in Action",
+    "ferris_dimension": "Social Astuteness / Apparent Sincerity",
+    "why_it_matters": "There is always a gap between how you intend to come across and how you actually land. The people who close that gap consistently are more effective than people who are simply more talented.",
+    "gap_indicator": "I intend to come across one way and people consistently experience me differently. I feel chronically misread.",
+    "development_action": "Ask one person who witnessed a recent interaction: what did you take from that? Listen without defending. Use the answer to calibrate, not to spiral.",
+    "practice_phrase": "I want to understand how that landed — not to defend it, just to understand it.",
+    "source_anchor": "Goleman — self-awareness as the foundation of EQ | Ferris PSI Item 5 — good intuition about how to present yourself",
+    "references": [
+      "Goleman, D. (1995). Emotional Intelligence. Bloomsbury.",
+      "Ferris, G.R. et al. (2005). Development and validation of the Political Skill Inventory. Journal of Management, 31, 126-152."
+    ],
+    "created_at": "2026-04-18T00:56:57.190Z"
+  },
+  {
+    "id": 28,
+    "skill_name": "Recognizing when your own reactions are working against you",
+    "slug": "recognizing-when-your-own-reactions-are-working-against-you",
+    "skill_category": "Self-Awareness in Action",
+    "ferris_dimension": "Social Astuteness",
+    "why_it_matters": "Defensive reactions, over-explaining, shutting down, or escalating — these are all responses that hand power to the other person. The person who can catch their own reaction before it lands controls the room.",
+    "gap_indicator": "I react in ways I regret in high-stakes conversations — and I only see it clearly afterward.",
+    "development_action": "Identify your most common reactive pattern in difficult conversations — defending, going quiet, over-explaining, escalating. Before your next hard conversation, name it to yourself so you can catch it.",
+    "practice_phrase": "I want to take a moment before I respond to that.",
+    "source_anchor": "Goleman — self-regulation as the ability to manage disruptive impulses | Ferris PSI Item 3 — knowing the right things to say or do",
+    "references": [
+      "Goleman, D. (1995). Emotional Intelligence. Bloomsbury.",
+      "Ferris, G.R. et al. (2005). Development and validation of the Political Skill Inventory. Journal of Management, 31, 126-152."
+    ],
+    "created_at": "2026-04-18T00:56:57.190Z"
+  },
+  {
+    "id": 29,
+    "skill_name": "Staying regulated when someone is trying to destabilize you",
+    "slug": "staying-regulated-when-someone-is-trying-to-destabilize-you",
+    "skill_category": "Self-Awareness in Action",
+    "ferris_dimension": "Social Astuteness",
+    "why_it_matters": "Emotional flooding is a tactic. When someone escalates, dismisses, or attacks and you absorb the emotion rather than the information, they win without making an argument. Regulation is the defense.",
+    "gap_indicator": "I leave hard conversations feeling like I lost — not because my position was wrong but because I could not stay composed enough to make it.",
+    "development_action": "Before your next high-stakes conversation, identify one physical anchor — a breath, a pause, a neutral phrase — that you will use to create space when you feel yourself being triggered.",
+    "practice_phrase": "I want to make sure I am responding to the actual issue — give me a moment.",
+    "source_anchor": "Goleman — emotional flooding and amygdala hijack | Ferris — political skill requires emotional stability as a foundation",
+    "references": [
+      "Goleman, D. (1995). Emotional Intelligence. Bloomsbury.",
+      "Gottman, J.M. (1994). What Predicts Divorce? Lawrence Erlbaum Associates."
+    ],
+    "created_at": "2026-04-18T00:56:57.190Z"
+  },
+  {
+    "id": 30,
+    "skill_name": "Knowing what you are actually known for right now",
+    "slug": "knowing-what-you-are-actually-known-for-right-now",
+    "skill_category": "Self-Awareness in Action",
+    "ferris_dimension": "Apparent Sincerity",
+    "why_it_matters": "Your reputation is being built whether you are managing it or not. The gap between how you see yourself and how others see you is a political liability until it is closed.",
+    "gap_indicator": "I am not sure how people actually describe me when I am not in the room — and I am a little afraid to find out.",
+    "development_action": "Ask one trusted person this week: if you had to describe what I bring to this organization in two sentences, what would you say? Use it as calibration, not judgment.",
+    "practice_phrase": "I am trying to get a clearer sense of how I am perceived — can I ask you something directly?",
+    "source_anchor": "Goleman — self-awareness as accurate self-assessment | Pfeffer — credibility as compound interest",
+    "references": [
+      "Goleman, D. (1995). Emotional Intelligence. Bloomsbury.",
+      "Pfeffer, J. (1992). Managing with Power. Harvard Business School Press."
+    ],
+    "created_at": "2026-04-18T00:56:57.190Z"
+  },
+  {
+    "id": 31,
+    "skill_name": "Separating your identity from your position in a conflict",
+    "slug": "separating-your-identity-from-your-position-in-a-conflict",
+    "skill_category": "Self-Awareness in Action",
+    "ferris_dimension": "Social Astuteness",
+    "why_it_matters": "When your position and your identity fuse, being disagreed with feels like being attacked. This makes you rigid, defensive, and easy to manipulate. The person who can hold their position lightly while holding their identity firmly is much harder to destabilize.",
+    "gap_indicator": "When someone challenges my idea or position I feel personally attacked rather than professionally disagreed with.",
+    "development_action": "Before your next contentious meeting, write this down: my idea can be wrong and I can still be capable. Disagreement about the work is not a verdict on me.",
+    "practice_phrase": "I may be wrong about this — tell me what I am missing.",
+    "source_anchor": "Goleman — self-awareness and emotional self-regulation | Carnegie Part 3 Principle 1 — the only way to get the best of an argument is to avoid it",
+    "references": [
+      "Goleman, D. (1995). Emotional Intelligence. Bloomsbury.",
+      "Carnegie, D. (1936). How to Win Friends and Influence People. Simon & Schuster."
+    ],
+    "created_at": "2026-04-18T00:56:57.190Z"
+  },
+  {
+    "id": 32,
+    "skill_name": "Controlling your narrative after a setback",
+    "slug": "controlling-your-narrative-after-a-setback",
+    "skill_category": "Self-Awareness in Action",
+    "ferris_dimension": "Apparent Sincerity",
+    "why_it_matters": "Silence after a setback creates a vacuum that others fill. The person who communicates proactively — what happened, what they learned, what they are doing — owns the story. The person who goes quiet lets someone else own it.",
+    "gap_indicator": "When something goes wrong I go quiet. Then I find out the story being told about it is not accurate or fair.",
+    "development_action": "After your next setback, communicate within 24 hours — what happened, what you learned, what you are doing about it. Do not wait to be asked.",
+    "practice_phrase": "I want to address what happened directly — here is my read on it and here is how I am handling it.",
+    "source_anchor": "Pfeffer — visibility and credibility as power resources | Goleman — self-awareness enabling proactive rather than reactive behavior",
+    "references": [
+      "Pfeffer, J. (1992). Managing with Power. Harvard Business School Press.",
+      "Goleman, D. (1995). Emotional Intelligence. Bloomsbury."
+    ],
+    "created_at": "2026-04-18T00:56:57.190Z"
+  },
+  {
+    "id": 33,
+    "skill_name": "Mirroring to build rapport and draw people out",
+    "slug": "mirroring-to-build-rapport-and-draw-people-out",
+    "skill_category": "Interpersonal Influence",
+    "ferris_dimension": "Interpersonal Influence",
+    "why_it_matters": "People are more open, more forthcoming, and more likely to cooperate with someone who feels similar to them. Mirroring — repeating key words, matching pace and tone, reflecting body language — creates that sense of similarity without performance. It signals that you are paying attention and that what the other person is saying matters. In negotiation and in difficult conversations, mirroring keeps the other person talking, which gives you information and gives them the experience of being heard.",
+    "gap_indicator": "I tend to fill silences rather than reflect them back. I jump to my response before the other person has finished. I rarely repeat what someone just said to confirm I heard it.",
+    "development_action": "Practice repeating the last one to three words someone says as a question. Notice how often people continue talking and add detail they would not have volunteered. Use this in low-stakes conversations first — with colleagues, in casual check-ins — before using it in high-stakes situations.",
+    "practice_phrase": "So what you're saying is... [pause] ...and that means...? [let them fill the silence]",
+    "source_anchor": "Voss negotiation mirroring | Cialdini liking/similarity principle | Rizzolatti mirror neuron research | Wilding Managing Up alignment conversations",
+    "references": [
+      "Voss, C. (2016). Never Split the Difference. Harper Business.",
+      "Cialdini, R.B. (1984). Influence: The Psychology of Persuasion. Harper Business.",
+      "Rizzolatti, G., & Craighero, L. (2004). The mirror-neuron system. Annual Review of Neuroscience, 27, 169-192.",
+      "Wilding, M. (2023). Managing Up. Penguin Random House."
+    ],
+    "created_at": "2026-04-18T00:56:57.190Z"
+  }
+]
