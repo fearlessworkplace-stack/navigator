@@ -11,6 +11,7 @@ export default function RegisterPage() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [promoCode, setPromoCode] = useState("");
   const [error, setError] = useState("");
 
   const { login, isAuthenticated } = useAuth();
@@ -21,20 +22,16 @@ export default function RegisterPage() {
     return <Redirect to="/dashboard" />;
   }
 
-  // Direct registration is no longer available — users must pay first.
-  // Redirect to home where they can purchase access.
-  return <Redirect to="/" />;
-
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
-    register({ data: { name, email, password, sessionId: "" } }, {
+    register({ data: { name, email, password, sessionId: "", promoCode: promoCode.trim().toUpperCase() } }, {
       onSuccess: (data) => {
         login(data.token);
         setLocation("/dashboard");
       },
       onError: (err: any) => {
-        setError(err.error || "Registration failed. Please try again.");
+        setError(err.data?.error || err.message || "Registration failed. Please check your access code and try again.");
       }
     });
   };
@@ -44,11 +41,11 @@ export default function RegisterPage() {
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="w-full max-w-md p-8 rounded-2xl bg-card border border-white/5 shadow-2xl"
+        className="w-full max-w-md p-8 rounded-2xl bg-card border border-border shadow-2xl"
       >
         <div className="text-center mb-8">
-          <h1 className="text-2xl font-display font-semibold mb-2">Create your account</h1>
-          <p className="text-muted-foreground text-sm">Get full access to the Fearless Workplace Navigator.</p>
+          <h1 className="text-2xl font-display font-semibold mb-2 text-card-foreground">Create your account</h1>
+          <p className="text-slate-500 text-sm">Enter your access code to get started.</p>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4">
@@ -59,32 +56,32 @@ export default function RegisterPage() {
           )}
 
           <div className="space-y-2">
-            <Label htmlFor="name">Full Name</Label>
+            <Label htmlFor="name" className="text-slate-700">Full Name</Label>
             <Input
               id="name"
               required
               value={name}
               onChange={e => setName(e.target.value)}
-              className="bg-secondary/40 text-card-foreground"
+              className="bg-slate-50 border-slate-200 text-slate-800 placeholder:text-slate-400"
               placeholder="Jane Smith"
             />
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="email">Email</Label>
+            <Label htmlFor="email" className="text-slate-700">Email</Label>
             <Input
               id="email"
               type="email"
               required
               value={email}
               onChange={e => setEmail(e.target.value)}
-              className="bg-secondary/40 text-card-foreground"
+              className="bg-slate-50 border-slate-200 text-slate-800 placeholder:text-slate-400"
               placeholder="jane@example.com"
             />
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="password">Password</Label>
+            <Label htmlFor="password" className="text-slate-700">Password</Label>
             <Input
               id="password"
               type="password"
@@ -92,9 +89,22 @@ export default function RegisterPage() {
               minLength={8}
               value={password}
               onChange={e => setPassword(e.target.value)}
-              className="bg-secondary/40 text-card-foreground"
+              className="bg-slate-50 border-slate-200 text-slate-800 placeholder:text-slate-400"
               placeholder="At least 8 characters"
             />
+          </div>
+
+          <div className="space-y-2">
+            <Label htmlFor="promoCode" className="text-slate-700">Access Code</Label>
+            <Input
+              id="promoCode"
+              value={promoCode}
+              onChange={e => setPromoCode(e.target.value)}
+              className="bg-slate-50 border-slate-200 text-slate-800 placeholder:text-slate-400 uppercase"
+              placeholder="Enter your access code"
+              required
+            />
+            <p className="text-xs text-slate-400">Have a purchase receipt? Your code is in the confirmation email.</p>
           </div>
 
           <Button type="submit" className="w-full mt-6" isLoading={isPending}>
@@ -102,9 +112,9 @@ export default function RegisterPage() {
           </Button>
         </form>
 
-        <p className="text-center text-sm text-muted-foreground mt-6">
+        <p className="text-center text-sm text-slate-500 mt-6">
           Already have an account?{" "}
-          <Link href="/login" className="text-white hover:underline">Log in</Link>
+          <Link href="/login" className="text-primary hover:underline">Log in</Link>
         </p>
       </motion.div>
     </div>
