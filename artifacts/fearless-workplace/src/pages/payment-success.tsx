@@ -16,7 +16,6 @@ export default function PaymentSuccessPage() {
   const [sessionId, setSessionId] = useState<string | null>(null);
   const [promoCode, setPromoCode] = useState<string | null>(null);
 
-  // Code entry state — shown when no session or code in URL
   const [codeInput, setCodeInput] = useState("");
   const [pendingCode, setPendingCode] = useState<string | null>(null);
 
@@ -61,7 +60,6 @@ export default function PaymentSuccessPage() {
         setLocation("/dashboard");
       },
       onError: (err) => {
-        // If the code was wrong, drop back to code entry
         if (pendingCode && (err.error?.toLowerCase().includes("code") || err.error?.toLowerCase().includes("invalid"))) {
           setPendingCode(null);
           setCodeInput("");
@@ -71,22 +69,20 @@ export default function PaymentSuccessPage() {
     });
   };
 
-  // No access yet — show code entry form
+  const cardClass = "w-full max-w-md p-8 rounded-2xl bg-card border border-border shadow-2xl";
+  const inputClass = "bg-slate-50 border-slate-200";
+
   if (!hasAccess) {
     return (
       <div className="flex items-center justify-center min-h-[70vh] px-4">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="w-full max-w-md p-8 rounded-2xl bg-card border border-white/5 shadow-2xl"
-        >
+        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className={cardClass}>
           <div className="text-center mb-8">
             <div className="inline-flex justify-center items-center w-12 h-12 rounded-full bg-primary/10 text-primary mb-4">
               <KeyRound className="w-6 h-6" />
             </div>
-            <h1 className="text-2xl font-display font-semibold mb-2">Enter your access code</h1>
-            <p className="text-muted-foreground text-sm">
-              Got a code from a Venmo payment or direct purchase? Enter it here.
+            <h1 className="text-2xl font-display font-semibold mb-2 text-card-foreground">Enter your access code</h1>
+            <p className="text-slate-500 text-sm">
+              Got a code from a purchase or invitation? Enter it here.
             </p>
           </div>
 
@@ -102,10 +98,10 @@ export default function PaymentSuccessPage() {
                 id="code"
                 required
                 autoFocus
-                placeholder="e.g. VENMO2024"
+                placeholder="e.g. FEARLESS"
                 value={codeInput}
                 onChange={e => setCodeInput(e.target.value.toUpperCase())}
-                className="bg-background/50 tracking-widest font-mono text-center text-lg uppercase"
+                className={`${inputClass} tracking-widest font-mono text-center text-lg uppercase`}
               />
             </div>
             <Button type="submit" className="w-full mt-2">
@@ -117,7 +113,6 @@ export default function PaymentSuccessPage() {
     );
   }
 
-  // Has access — show registration form
   return (
     <div className="flex items-center justify-center min-h-[70vh] px-4">
       <AnimatePresence mode="wait">
@@ -125,18 +120,18 @@ export default function PaymentSuccessPage() {
           key="register"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="w-full max-w-md p-8 rounded-2xl bg-card border border-white/5 shadow-2xl"
+          className={cardClass}
         >
           <div className="text-center mb-8">
             <div className="inline-flex justify-center items-center w-12 h-12 rounded-full bg-primary/10 text-primary mb-4">
               {isPromo ? <KeyRound className="w-6 h-6" /> : <CheckCircle2 className="w-6 h-6" />}
             </div>
-            <h1 className="text-2xl font-display font-semibold mb-2">
+            <h1 className="text-2xl font-display font-semibold mb-2 text-card-foreground">
               {isPromo ? "Access Code Accepted" : "Payment Successful!"}
             </h1>
-            <p className="text-muted-foreground text-sm">Create your account to access the Navigator.</p>
+            <p className="text-slate-500 text-sm">Create your account to access the Navigator.</p>
             {isPromo && activePromoCode && (
-              <p className="mt-2 text-xs font-mono bg-white/5 border border-white/10 rounded-lg px-3 py-1.5 inline-block tracking-widest text-primary">
+              <p className="mt-2 text-xs font-mono bg-primary/10 border border-primary/20 rounded-lg px-3 py-1.5 inline-block tracking-widest text-primary">
                 {activePromoCode}
               </p>
             )}
@@ -154,9 +149,10 @@ export default function PaymentSuccessPage() {
               <Input
                 id="name"
                 required
+                placeholder="Jane Smith"
                 value={name}
                 onChange={e => setName(e.target.value)}
-                className="bg-background/50"
+                className={inputClass}
               />
             </div>
 
@@ -166,9 +162,10 @@ export default function PaymentSuccessPage() {
                 id="email"
                 type="email"
                 required
+                placeholder="jane@example.com"
                 value={email}
                 onChange={e => setEmail(e.target.value)}
-                className="bg-background/50"
+                className={inputClass}
               />
             </div>
 
@@ -178,9 +175,11 @@ export default function PaymentSuccessPage() {
                 id="password"
                 type="password"
                 required
+                minLength={8}
+                placeholder="At least 8 characters"
                 value={password}
                 onChange={e => setPassword(e.target.value)}
-                className="bg-background/50"
+                className={inputClass}
               />
             </div>
 
@@ -192,7 +191,7 @@ export default function PaymentSuccessPage() {
               <button
                 type="button"
                 onClick={() => { setPendingCode(null); setCodeInput(""); setError(""); }}
-                className="w-full text-xs text-muted-foreground hover:text-foreground text-center transition-colors"
+                className="w-full text-xs text-slate-400 hover:text-slate-600 text-center transition-colors"
               >
                 Use a different code
               </button>
