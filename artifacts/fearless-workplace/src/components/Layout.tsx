@@ -26,7 +26,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
     { label: "My Results", href: "/my-results" },
     { label: "A-Z Index", href: "/az-index" },
     { label: "Skill Builder", href: "/skill-builder" },
-    { label: "PSI Assessment", href: "/psi-assessment" },
+    { label: "Skills Self-Check", href: "/psi-assessment" },
   ];
 
   return (

@@ -95,7 +95,7 @@ export default function DashboardPage() {
               <div className={iconWrap}>
                 <BarChart3 className="w-6 h-6 text-primary" />
               </div>
-              <h2 className="text-xl font-display font-semibold mb-2 text-slate-800">Political Skills Assessment</h2>
+              <h2 className="text-xl font-display font-semibold mb-2 text-slate-800">Skills Self-Check</h2>
               <p className="text-slate-500 text-sm mb-6">
                 Rate yourself on 18 statements to get your score across all four political skill dimensions.
               </p>

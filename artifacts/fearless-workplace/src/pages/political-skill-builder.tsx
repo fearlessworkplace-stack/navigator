@@ -9,45 +9,40 @@ const DIMENSIONS = [
     label: "Social Astuteness",
     description: "Reading rooms, people, and subtext",
     icon: Brain,
-    color: "from-blue-500/20 to-blue-600/10",
-    border: "border-blue-500/30",
-    iconColor: "text-blue-400",
+    activeBg: "bg-blue-50 border-blue-300",
+    iconColor: "text-blue-500",
   },
   {
     key: "Interpersonal Influence",
     label: "Interpersonal Influence",
     description: "Moving people without pushing them",
     icon: Target,
-    color: "from-amber-500/20 to-amber-600/10",
-    border: "border-amber-500/30",
-    iconColor: "text-amber-400",
+    activeBg: "bg-amber-50 border-amber-300",
+    iconColor: "text-amber-500",
   },
   {
     key: "Networking Ability",
     label: "Networking Ability",
     description: "Building relationships before you need them",
     icon: Network,
-    color: "from-emerald-500/20 to-emerald-600/10",
-    border: "border-emerald-500/30",
-    iconColor: "text-emerald-400",
+    activeBg: "bg-emerald-50 border-emerald-300",
+    iconColor: "text-emerald-500",
   },
   {
     key: "Apparent Sincerity",
     label: "Apparent Sincerity",
     description: "Being consistent, genuine, and trusted",
     icon: Heart,
-    color: "from-rose-500/20 to-rose-600/10",
-    border: "border-rose-500/30",
-    iconColor: "text-rose-400",
+    activeBg: "bg-rose-50 border-rose-300",
+    iconColor: "text-rose-500",
   },
   {
     key: "Self-Awareness in Action",
     label: "Self-Awareness in Action",
     description: "Knowing how you land and adjusting in real time",
     icon: Users,
-    color: "from-purple-500/20 to-purple-600/10",
-    border: "border-purple-500/30",
-    iconColor: "text-purple-400",
+    activeBg: "bg-purple-50 border-purple-300",
+    iconColor: "text-purple-500",
   },
 ];
 
@@ -88,11 +83,11 @@ export default function PoliticalSkillBuilderPage() {
           onClick={() => setActiveDimension(null)}
           className={`p-4 rounded-2xl border text-left transition-all ${
             !activeDimension
-              ? "bg-primary/15 border-primary/40 text-slate-800"
+              ? "bg-teal-50 border-teal-300 text-slate-800"
               : "bg-card border-border text-slate-600 hover:border-primary/30 hover:bg-slate-50"
           }`}
         >
-          <div className="font-semibold text-sm">All Skills</div>
+          <div className="font-semibold text-sm text-slate-800">All Skills</div>
           <div className="text-xs mt-1 text-slate-500">{skills?.length || 0} skills</div>
         </button>
 
@@ -107,16 +102,16 @@ export default function PoliticalSkillBuilderPage() {
               onClick={() => setActiveDimension(isActive ? null : dim.key)}
               className={`p-4 rounded-2xl border text-left transition-all ${
                 isActive
-                  ? `bg-gradient-to-br ${dim.color} ${dim.border}`
+                  ? dim.activeBg
                   : "bg-card border-border text-slate-600 hover:border-primary/30 hover:bg-slate-50"
               }`}
             >
               <div className="flex items-center gap-2 mb-1">
                 <Icon className={`w-4 h-4 ${dim.iconColor}`} />
-                <div className={`font-semibold text-sm ${isActive ? "text-slate-800" : "text-slate-700"}`}>{dim.label}</div>
+                <div className="font-semibold text-sm text-slate-800">{dim.label}</div>
               </div>
-              <div className={`text-xs ${isActive ? "text-slate-600" : "text-slate-500"}`}>{dim.description}</div>
-              <div className={`text-xs mt-2 ${isActive ? "text-slate-500" : "text-slate-400"}`}>{count} skills</div>
+              <div className="text-xs text-slate-500">{dim.description}</div>
+              <div className="text-xs mt-2 text-slate-400">{count} skills</div>
             </button>
           );
         })}

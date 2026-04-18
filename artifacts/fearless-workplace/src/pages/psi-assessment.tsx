@@ -1,7 +1,7 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Link } from "wouter";
 import { motion, AnimatePresence } from "framer-motion";
-import { ChevronRight, RotateCcw, Network, Target, Brain, Heart, BookOpen, CheckCircle2 } from "lucide-react";
+import { ChevronRight, RotateCcw, Network, Target, Brain, Heart, BookOpen, CheckCircle2, Clock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/contexts/AuthContext";
 
@@ -106,6 +106,20 @@ export default function PsiAssessmentPage() {
   const [results, setResults] = useState<ReturnType<typeof calcScores> | null>(null);
   const [saved, setSaved] = useState(false);
   const [saving, setSaving] = useState(false);
+  const [saveError, setSaveError] = useState(false);
+  const [lastTaken, setLastTaken] = useState<string | null>(null);
+
+  useEffect(() => {
+    fetch("/api/psi/my-results")
+      .then(r => r.json())
+      .then(data => {
+        if (Array.isArray(data) && data.length > 0) {
+          const d = new Date(data[0].createdAt || data[0].created_at);
+          setLastTaken(d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }));
+        }
+      })
+      .catch(() => {});
+  }, []);
 
   const currentQ = QUESTIONS[currentIndex];
   const progress = (currentIndex / QUESTIONS.length) * 100;
@@ -124,10 +138,10 @@ export default function PsiAssessmentPage() {
   };
 
   const saveResults = async (scores: ReturnType<typeof calcScores>, ans: Record<number, number>) => {
-    if (!user) return;
     setSaving(true);
+    setSaveError(false);
     try {
-      await fetch("/api/psi/submit", {
+      const res = await fetch("/api/psi/submit", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -139,9 +153,13 @@ export default function PsiAssessmentPage() {
           overallScore: scores.overall,
         }),
       });
-      setSaved(true);
+      if (res.ok) {
+        setSaved(true);
+      } else {
+        setSaveError(true);
+      }
     } catch {
-      // Silent fail
+      setSaveError(true);
     } finally {
       setSaving(false);
     }
@@ -176,8 +194,9 @@ export default function PsiAssessmentPage() {
             Overall score: <span className="font-semibold text-foreground">{results.overall.toFixed(1)} / 4.0</span>
             {" "}— <span className={getLabel(results.overall).color + " font-medium"}>{getLabel(results.overall).label}</span>
           </p>
-          {saved && <p className="text-sm text-emerald-400">Results saved to your account.</p>}
+          {saved && <p className="text-sm text-emerald-600 flex items-center gap-1"><CheckCircle2 className="w-4 h-4" /> Results saved to your account.</p>}
           {saving && <p className="text-sm text-muted-foreground">Saving…</p>}
+          {saveError && <p className="text-sm text-rose-600">Could not save results — please check your connection.</p>}
         </motion.div>
 
         <div className="space-y-4">
@@ -267,10 +286,15 @@ export default function PsiAssessmentPage() {
   return (
     <div className="max-w-xl mx-auto py-8">
       <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} className="mb-8">
-        <h1 className="text-3xl font-display font-bold mb-2">Political Skills Assessment</h1>
+        <h1 className="text-3xl font-display font-bold mb-2">Skills Self-Check</h1>
         <p className="text-muted-foreground">
-          Rate yourself honestly on each statement. There are no right or wrong answers.
+          Rate yourself honestly on each statement. There are no right or wrong answers — 18 questions, about 3 minutes.
         </p>
+        {lastTaken && (
+          <p className="text-sm text-muted-foreground mt-2 flex items-center gap-1.5">
+            <Clock className="w-3.5 h-3.5" /> Last completed: {lastTaken}
+          </p>
+        )}
       </motion.div>
 
       <div className="mb-6">
