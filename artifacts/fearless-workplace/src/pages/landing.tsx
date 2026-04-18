@@ -90,7 +90,7 @@ export default function LandingPage() {
 
         <div className="pt-12 grid grid-cols-1 sm:grid-cols-3 gap-6 text-left max-w-4xl mx-auto">
           {[
-            "95 behaviors documented",
+            "137 behaviors documented",
             "Actionable scripts & tactics",
             "24-question diagnostic assessment"
           ].map((feature, i) => (
