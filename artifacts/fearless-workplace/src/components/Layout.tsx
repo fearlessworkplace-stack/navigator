@@ -5,6 +5,8 @@ import { Button } from "./ui/button";
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useLogoutUser } from "@workspace/api-client-react";
+import { InAppBrowserBanner } from "./InAppBrowserBanner";
+import { RatingWidget } from "./RatingWidget";
 
 export function Layout({ children }: { children: React.ReactNode }) {
   const { user, logout } = useAuth();
@@ -31,6 +33,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="min-h-screen flex flex-col">
+      <InAppBrowserBanner />
+      {user && <RatingWidget />}
       <header className="sticky top-0 z-50 glass-panel border-b border-white/5">
         <div className="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
           <Link href={user ? "/dashboard" : "/"} className="flex items-center hover:opacity-80 transition-opacity">

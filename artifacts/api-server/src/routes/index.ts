@@ -8,6 +8,7 @@ import paymentsRouter from "./payments";
 import analyticsRouter from "./analytics";
 import politicalSkillsRouter from "./political-skills";
 import psiRouter from "./psi";
+import ratingsRouter from "./ratings";
 
 const router: IRouter = Router();
 
@@ -20,5 +21,6 @@ router.use("/payments", paymentsRouter);
 router.use("/analytics", analyticsRouter);
 router.use("/political-skills", politicalSkillsRouter);
 router.use("/psi", psiRouter);
+router.use("/ratings", ratingsRouter);
 
 export default router;

@@ -100,3 +100,13 @@ export const psiResultsTable = pgTable("psi_results", {
 });
 
 export type PsiResult = typeof psiResultsTable.$inferSelect;
+
+export const ratingsTable = pgTable("ratings", {
+  id: serial("id").primaryKey(),
+  userId: integer("user_id").notNull(),
+  rating: integer("rating").notNull(),
+  comment: text("comment"),
+  createdAt: timestamp("created_at").notNull().defaultNow(),
+});
+
+export type Rating = typeof ratingsTable.$inferSelect;

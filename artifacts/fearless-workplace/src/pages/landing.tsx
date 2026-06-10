@@ -1,7 +1,7 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { ArrowRight, CheckCircle2, Loader2, Lock, KeyRound } from "lucide-react";
+import { ArrowRight, CheckCircle2, Loader2, Lock, KeyRound, Star } from "lucide-react";
 import { motion } from "framer-motion";
 import { useAuth } from "@/contexts/AuthContext";
 import { Redirect, Link, useLocation } from "wouter";
@@ -13,6 +13,16 @@ export default function LandingPage() {
   const [showPromo, setShowPromo] = useState(false);
   const [promoInput, setPromoInput] = useState("");
   const [, setLocation] = useLocation();
+  const [ratingsSummary, setRatingsSummary] = useState<{ average: number; count: number } | null>(null);
+
+  useEffect(() => {
+    fetch("/api/ratings/summary")
+      .then(r => r.json())
+      .then(data => {
+        if (data.count >= 3 && data.average) setRatingsSummary(data);
+      })
+      .catch(() => {});
+  }, []);
 
   if (isAuthenticated) {
     return <Redirect to="/dashboard" />;
@@ -64,6 +74,25 @@ export default function LandingPage() {
         </p>
 
         <div className="flex flex-col items-center gap-3 pt-8">
+          {ratingsSummary && (
+            <motion.div
+              initial={{ opacity: 0, y: -6 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="flex items-center justify-center gap-2"
+            >
+              <div className="flex">
+                {[1,2,3,4,5].map(s => (
+                  <Star
+                    key={s}
+                    className={`w-4 h-4 ${s <= Math.round(ratingsSummary.average) ? "fill-amber-400 text-amber-400" : "text-slate-300"}`}
+                  />
+                ))}
+              </div>
+              <span className="text-sm font-semibold text-foreground">{ratingsSummary.average.toFixed(1)}</span>
+              <span className="text-sm text-muted-foreground">· rated by {ratingsSummary.count} users</span>
+            </motion.div>
+          )}
+
           <div className="flex items-center gap-2 text-3xl font-display font-bold text-foreground">
             $14
             <span className="text-base font-normal text-muted-foreground">one-time · lifetime access</span>
