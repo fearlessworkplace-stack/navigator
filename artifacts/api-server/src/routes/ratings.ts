@@ -1,6 +1,6 @@
 import { Router } from "express";
-import { db, ratingsTable } from "@workspace/db";
-import { eq, avg, count } from "drizzle-orm";
+import { db, ratingsTable, usersTable } from "@workspace/db";
+import { eq, avg, count, sql } from "drizzle-orm";
 import jwt from "jsonwebtoken";
 
 const JWT_SECRET = process.env.JWT_SECRET || "fearless-workplace-secret-2024";
@@ -66,6 +66,37 @@ router.get("/my-rating", async (req, res) => {
   } catch (err) {
     console.error("My rating error:", err);
     return res.status(500).json({ error: "Failed to fetch rating" });
+  }
+});
+
+router.get("/all", async (req, res) => {
+  try {
+    const userId = getUserIdFromHeader(req.headers.authorization);
+    if (!userId) return res.status(401).json({ error: "Unauthorized" });
+
+    const adminEmail = process.env.ADMIN_EMAIL || "";
+    const [requester] = await db
+      .select({ email: usersTable.email })
+      .from(usersTable)
+      .where(eq(usersTable.id, userId))
+      .limit(1);
+
+    if (!requester || requester.email !== adminEmail) {
+      return res.status(403).json({ error: "Forbidden" });
+    }
+
+    const rows = await db.execute(sql`
+      SELECT r.id, r.rating, r.comment, r.created_at,
+             u.name, u.email
+      FROM ratings r
+      LEFT JOIN users u ON u.id = r.user_id
+      ORDER BY r.created_at DESC
+    `);
+
+    return res.json(rows.rows);
+  } catch (err) {
+    console.error("Ratings all error:", err);
+    return res.status(500).json({ error: "Failed to fetch ratings" });
   }
 });
 

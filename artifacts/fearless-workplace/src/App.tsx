@@ -20,6 +20,7 @@ import MyResultsPage from "./pages/my-results";
 import PoliticalSkillBuilderPage from "./pages/political-skill-builder";
 import PoliticalSkillDetailPage from "./pages/political-skill-detail";
 import PsiAssessmentPage from "./pages/psi-assessment";
+import FeedbackPage from "./pages/feedback";
 
 // Setup global fetch interceptor to inject Authorization header
 const originalFetch = window.fetch;
@@ -100,6 +101,10 @@ function Router() {
 
         <Route path="/psi-assessment">
           <ProtectedRoute component={PsiAssessmentPage} />
+        </Route>
+
+        <Route path="/feedback">
+          <ProtectedRoute component={FeedbackPage} />
         </Route>
 
         <Route component={NotFound} />

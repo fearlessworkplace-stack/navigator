@@ -152,7 +152,14 @@ router.get("/me", async (req, res) => {
       return res.status(401).json({ error: "User not found" });
     }
 
-    return res.json({ id: user.id, email: user.email, name: user.name, hasPaid: user.hasPaid });
+    const adminEmail = process.env.ADMIN_EMAIL || "";
+    return res.json({
+      id: user.id,
+      email: user.email,
+      name: user.name,
+      hasPaid: user.hasPaid,
+      isAdmin: adminEmail.length > 0 && user.email === adminEmail,
+    });
   } catch (err) {
     console.error("Me error:", err);
     return res.status(500).json({ error: "Failed to get user" });

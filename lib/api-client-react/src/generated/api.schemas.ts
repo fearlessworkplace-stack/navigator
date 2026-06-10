@@ -38,6 +38,7 @@ export interface UserResponse {
   email: string;
   name: string;
   hasPaid: boolean;
+  isAdmin?: boolean;
 }
 
 export interface AuthResponse {

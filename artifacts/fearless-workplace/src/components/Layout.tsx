@@ -29,6 +29,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
     { label: "A-Z Index", href: "/az-index" },
     { label: "Skill Builder", href: "/skill-builder" },
     { label: "Skills Self-Check", href: "/psi-assessment" },
+    ...(user?.isAdmin ? [{ label: "⭐ Feedback", href: "/feedback" }] : []),
   ];
 
   return (
